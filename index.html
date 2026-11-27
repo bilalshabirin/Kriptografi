@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CipherLab — Enkripsi Klasik</title>
+<title>CipherLab — Enkripsi Klasik & Steganografi</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -43,23 +43,19 @@ header{padding:1.5rem 2rem;background:var(--bg-main);display:flex;align-items:ce
 .badge{font-size:12px;font-weight:700;color:var(--accent-orange);background:rgba(229, 130, 83, 0.15);padding:6px 14px;border-radius:var(--radius-btn);}
 
 /* Layout Main */
-main{flex:1;display:grid;grid-template-columns:260px 1fr;gap:2rem;padding: 1rem 2rem 2rem 2rem;} /* Padding top disesuaikan karena hero dihapus */
+main{flex:1;display:grid;grid-template-columns:270px 1fr;gap:2rem;padding: 1rem 2rem 2rem 2rem;}
 
 /* Sidebar */
 aside{background:var(--surface);border-radius:var(--radius-card);padding:1.5rem;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);}
-.aside-label{font-size:13px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;padding:0 8px;margin-bottom:8px;margin-top:4px}
+.aside-label{font-size:13px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;padding:0 8px;margin-bottom:4px;margin-top:8px}
+.aside-label:first-child{margin-top:0}
 .method-btn{width:100%;text-align:left;padding:12px 16px;border-radius:20px;border:none;background:transparent;color:var(--text-muted);font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all .3s ease}
 .method-btn:hover{background:var(--bg-main);color:var(--text-main);}
 .method-btn.active{background:var(--accent-green);color:#fff;box-shadow: 0 8px 20px rgba(125, 150, 121, 0.3);}
-.method-btn .icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;background:var(--bg-section);color:var(--text-main);}
+.method-btn .icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;background:var(--bg-section);color:var(--text-main);flex-shrink:0;}
 .method-btn.active .icon{background:rgba(255,255,255,0.2);color:#fff;}
-.method-tag{font-size:11px;padding:4px 10px;border-radius:12px;font-weight:800;margin-left:auto;}
-.tag-weak{background:rgba(255,255,255,0.8);color:var(--text-muted)}
-.method-btn.active .tag-weak{background:rgba(255,255,255,0.2);color:#fff;}
-.tag-mid{background:rgba(229,130,83,0.15);color:var(--accent-orange)}
-.method-btn.active .tag-mid{background:rgba(255,255,255,0.2);color:#fff;}
 
-aside hr{border:none;border-top:2px dashed var(--border);margin:16px 0}
+aside hr{border:none;border-top:2px dashed var(--border);margin:12px 0}
 .info-side{padding:16px;border-radius:20px;background:var(--bg-section);font-size:13px;color:var(--text-main);margin-top:auto;}
 .info-side strong{color:var(--accent-green);font-weight:800;display:block;margin-bottom:12px;font-size:15px;}
 .info-row {display:flex;justify-content:space-between;margin-bottom:8px;font-weight:600;}
@@ -72,18 +68,19 @@ aside hr{border:none;border-top:2px dashed var(--border);margin:16px 0}
 @keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
 
 .pane-title{font-size:28px;font-weight:800;color:var(--accent-green);}
-.pane-desc{font-size:15px;color:var(--text-muted);max-width:700px;line-height:1.7}
+.pane-desc{font-size:15px;color:var(--text-muted);max-width:740px;line-height:1.7}
 
 .formula{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:14px;font-weight:700;color:var(--accent-green);background:var(--bg-section);padding:10px 20px;border-radius:var(--radius-btn);margin-top:10px}
 
 /* Controls */
-.controls-row{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;background:var(--bg-main);padding:1.5rem;border-radius:20px;margin-bottom:1rem;}
+.controls-row{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;background:var(--bg-main);padding:1.5rem;border-radius:20px;}
 .ctrl-group{display:flex;flex-direction:column;gap:8px}
 .ctrl-label{font-size:13px;color:var(--text-muted);font-weight:700;}
 input[type=number],input[type=text],select{background:var(--surface);border:2px solid var(--border);color:var(--text-main);font-family:var(--font);font-size:15px;font-weight:600;padding:12px 18px;border-radius:var(--radius-btn);outline:none;transition:all .2s ease}
 input[type=number]{width:100px}
 input[type=number]:focus,input[type=text]:focus,select:focus{border-color:var(--accent-green);}
 select{min-width:220px;cursor:pointer}
+input[type=range]{accent-color:var(--accent-orange);cursor:pointer;height:38px;}
 
 /* IO Grid */
 .io-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -98,25 +95,42 @@ textarea{flex:1;background:transparent;border:none;color:var(--text-main);font-f
 .io-result{flex:1;font-family:var(--mono);font-size:15px;padding:20px;min-height:200px;word-break:break-all;white-space:pre-wrap;color:var(--text-main);}
 .io-result.empty{color:var(--text-muted);font-style:italic;}
 
+/* Image / Watermark Specific Styling */
+.upload-zone{padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:260px;text-align:center;cursor:pointer;position:relative;}
+.upload-zone:hover{background:rgba(125, 150, 121, 0.05);}
+.upload-placeholder{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text-muted);}
+.upload-icon-circle{width:54px;height:54px;border-radius:50%;background:var(--bg-section);color:var(--accent-green);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:4px;}
+.preview-img, .preview-canvas{max-width:100%;max-height:320px;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,0.08);object-fit:contain;display:none;}
+.preview-img.has-img, .preview-canvas.has-img{display:block;}
+.file-input-hidden{display:none;}
+
+/* Sub-tabs for Invisible Watermark (Sisipkan vs Ekstrak) */
+.mode-pills{display:inline-flex;background:var(--bg-main);padding:6px;border-radius:var(--radius-btn);border:2px solid var(--bg-section);gap:6px;align-self:flex-start;}
+.mode-pill{padding:10px 22px;border-radius:var(--radius-btn);border:none;background:transparent;font-family:var(--font);font-size:14px;font-weight:800;color:var(--text-muted);cursor:pointer;transition:all .2s ease;}
+.mode-pill.active{background:var(--accent-green);color:#fff;box-shadow:0 4px 12px rgba(125,150,121,0.25);}
+
 /* Buttons */
-.action-row{display:flex;gap:12px;align-items:center;margin-top:1rem;}
-button.btn{padding:12px 28px;border-radius:var(--radius-btn);border:none;font-family:var(--font);font-size:15px;font-weight:800;cursor:pointer;transition:all .2s ease}
+.action-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:0.5rem;}
+button.btn, a.btn{padding:12px 28px;border-radius:var(--radius-btn);border:none;font-family:var(--font);font-size:15px;font-weight:800;cursor:pointer;transition:all .2s ease;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;}
 button.btn-primary{background:var(--accent-orange);color:#fff;box-shadow:0 8px 20px rgba(229,130,83,0.3)}
 button.btn-primary:hover{background:var(--accent-orange-hover);transform:translateY(-2px)}
+button.btn-secondary{background:var(--accent-green);color:#fff;box-shadow:0 8px 20px rgba(125,150,121,0.3)}
+button.btn-secondary:hover{opacity:0.92;transform:translateY(-2px)}
+button.btn-secondary:disabled{background:var(--border);color:var(--text-muted);box-shadow:none;cursor:not-allowed;transform:none;}
 button.btn-ghost{background:var(--bg-section);color:var(--accent-green);}
 button.btn-ghost:hover{background:var(--bg-darker);color:var(--text-main);}
 button.btn-icon{padding:8px 16px;font-size:13px;}
-.sep{width:2px;height:24px;background:var(--border);margin:0 8px}
+.sep{width:2px;height:24px;background:var(--border);margin:0 4px}
 
 /* Keymap & Rot */
-.keymap-wrap{background:var(--bg-main);border-radius:20px;padding:20px;margin-bottom:1rem;}
+.keymap-wrap{background:var(--bg-main);border-radius:20px;padding:20px;}
 .keymap-title{font-size:14px;font-weight:800;color:var(--text-main);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
 .keymap-grid{display:grid;grid-template-columns:repeat(26,1fr);gap:6px}
 .km-cell{text-align:center;padding:8px 4px;border-radius:12px;background:var(--surface);border:2px solid var(--border);transition:all .2s}
 .km-plain{font-size:11px;color:var(--text-muted);font-weight:700;}
 .km-cipher{font-size:14px;font-family:var(--mono);font-weight:800;color:var(--accent-orange);margin-top:4px}
 
-.rot-visual{display:flex;gap:0;border-radius:20px;overflow:hidden;border:2px solid var(--bg-section);margin-bottom:1rem;}
+.rot-visual{display:flex;gap:0;border-radius:20px;overflow:hidden;border:2px solid var(--bg-section);}
 .rot-row{flex:1;padding:16px;text-align:center;font-family:var(--mono);font-size:13px;background:var(--surface);}
 .rot-row:first-child{border-right:2px solid var(--bg-section);}
 .rot-row .rr-label{color:var(--text-muted);margin-bottom:8px;font-size:11px;font-weight:800;letter-spacing:1px}
@@ -145,7 +159,7 @@ button.btn-icon{padding:8px 16px;font-size:13px;}
     </div>
     <div>
       <div class="logo-text">CipherLab</div>
-      <div class="logo-sub">Enkripsi Klasik & Aman</div>
+      <div class="logo-sub">Enkripsi Klasik & Steganografi</div>
     </div>
   </div>
   <div class="header-right">
@@ -155,9 +169,9 @@ button.btn-icon{padding:8px 16px;font-size:13px;}
 
 <main>
   <aside>
-    <div class="aside-label">Pilih Metode</div>
+    <div class="aside-label">Enkripsi Teks</div>
 
-    <button class="method-btn active" onclick="setMethod('caesar')">
+    <button class="method-btn active" onclick="setMethod('caesar', this)">
       <div class="icon">🔀</div>
       <div>
         <div>Caesar Cipher</div>
@@ -165,7 +179,7 @@ button.btn-icon{padding:8px 16px;font-size:13px;}
       </div>
     </button>
 
-    <button class="method-btn" onclick="setMethod('rot13')">
+    <button class="method-btn" onclick="setMethod('rot13', this)">
       <div class="icon">🔄</div>
       <div>
         <div>ROT13</div>
@@ -173,7 +187,7 @@ button.btn-icon{padding:8px 16px;font-size:13px;}
       </div>
     </button>
 
-    <button class="method-btn" onclick="setMethod('vigenere')">
+    <button class="method-btn" onclick="setMethod('vigenere', this)">
       <div class="icon">✨</div>
       <div>
         <div>Vigenère Cipher</div>
@@ -181,7 +195,7 @@ button.btn-icon{padding:8px 16px;font-size:13px;}
       </div>
     </button>
 
-    <button class="method-btn" onclick="setMethod('mono')">
+    <button class="method-btn" onclick="setMethod('mono', this)">
       <div class="icon">🗝️</div>
       <div>
         <div>Monoalfabetik</div>
@@ -189,11 +203,30 @@ button.btn-icon{padding:8px 16px;font-size:13px;}
       </div>
     </button>
 
-    <button class="method-btn" onclick="setMethod('atbash')">
+    <button class="method-btn" onclick="setMethod('atbash', this)">
       <div class="icon">🪞</div>
       <div>
         <div>Atbash</div>
         <div style="font-size:12px;font-weight:400;margin-top:2px">Alfabet dibalik</div>
+      </div>
+    </button>
+
+    <hr>
+    <div class="aside-label">Image Watermark</div>
+
+    <button class="method-btn" onclick="setMethod('visible-wm', this)">
+      <div class="icon">🖼️</div>
+      <div>
+        <div>Visible Watermark</div>
+        <div style="font-size:12px;font-weight:400;margin-top:2px">Teks diagonal foto</div>
+      </div>
+    </button>
+
+    <button class="method-btn" onclick="setMethod('invisible-wm', this)">
+      <div class="icon">🕵️</div>
+      <div>
+        <div>Invisible Watermark</div>
+        <div style="font-size:12px;font-weight:400;margin-top:2px">Sisip pesan LSB</div>
       </div>
     </button>
 
@@ -455,21 +488,185 @@ button.btn-icon{padding:8px 16px;font-size:13px;}
       </div>
     </div>
 
+    <!-- VISIBLE WATERMARK -->
+    <div class="pane" id="pane-visible-wm">
+      <div class="pane-header">
+        <div class="pane-title">Visible Watermark</div>
+        <div class="pane-desc">Menambahkan tanda air visual berupa teks miring (diagonal) secara berulang atau terpusat pada gambar untuk melindungi hak cipta kepemilikan karya digital.</div>
+        <div class="formula">Identitas: 2511095 - Bilal Shabirin</div>
+      </div>
+
+      <div class="controls-row">
+        <div class="ctrl-group" style="flex:1;min-width:220px;">
+          <span class="ctrl-label">Teks Watermark</span>
+          <input type="text" id="vwm-text" value="2511095 - Bilal Shabirin" placeholder="Masukkan teks watermark...">
+        </div>
+        <div class="ctrl-group">
+          <span class="ctrl-label">Pola Tata Letak</span>
+          <select id="vwm-pattern">
+            <option value="tile">Pola Berulang (Diagonal Grid)</option>
+            <option value="center">Tengah Tunggal (Diagonal Besar)</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <span class="ctrl-label">Transparansi (<span id="vwm-op-val">35%</span>)</span>
+          <input type="range" id="vwm-opacity" min="10" max="90" value="35" oninput="document.getElementById('vwm-op-val').textContent=this.value+'%'">
+        </div>
+      </div>
+
+      <div class="io-grid">
+        <div class="io-box">
+          <div class="io-header">
+            <span class="io-title in-label">FOTO ASLI (UPLOAD)</span>
+            <button class="btn btn-ghost btn-icon" onclick="document.getElementById('vwm-file').click()">Pilih Foto</button>
+          </div>
+          <div class="upload-zone" onclick="document.getElementById('vwm-file').click()">
+            <input type="file" id="vwm-file" class="file-input-hidden" accept="image/*" onchange="handleVwmUpload(event)">
+            <div class="upload-placeholder" id="vwm-placeholder">
+              <div class="upload-icon-circle">📤</div>
+              <strong>Klik untuk unggah foto</strong>
+              <span style="font-size:13px">Mendukung format JPG, PNG, WebP</span>
+            </div>
+            <img id="vwm-source-img" class="preview-img" alt="Preview Asli">
+          </div>
+        </div>
+
+        <div class="io-box">
+          <div class="io-header">
+            <span class="io-title out-label">HASIL WATERMARK</span>
+            <span class="io-count" id="vwm-res-info">Belum diproses</span>
+          </div>
+          <div class="upload-zone" style="cursor:default">
+            <div class="upload-placeholder" id="vwm-out-placeholder">
+              <div class="upload-icon-circle">🖼️</div>
+              <span>Hasil foto dengan watermark akan tampil di sini</span>
+            </div>
+            <canvas id="vwm-canvas" class="preview-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-primary" onclick="processVisibleWatermark()">Proses Watermark</button>
+        <button class="btn btn-secondary" id="vwm-download-btn" onclick="downloadVisibleWatermark()" disabled>Unduh Hasil</button>
+        <div class="sep"></div>
+        <button class="btn btn-ghost" onclick="resetVisibleWatermark()">Bersihkan</button>
+      </div>
+    </div>
+
+    <!-- INVISIBLE WATERMARK (LSB STEGANOGRAPHY) -->
+    <div class="pane" id="pane-invisible-wm">
+      <div class="pane-header">
+        <div class="pane-title">Invisible Watermark</div>
+        <div class="pane-desc">Menyisipkan pesan rahasia ke dalam bit paling tidak signifikan (Least Significant Bit) pada piksel gambar sehingga perubahan tidak terlihat oleh mata manusia.</div>
+        <div class="formula">Steganografi LSB &nbsp;|&nbsp; Pixel' = (Pixel &amp; 0xFE) | bit_pesan</div>
+      </div>
+
+      <div class="mode-pills">
+        <button class="mode-pill active" id="pill-embed" onclick="switchIwmTab('embed')">🔒 Sisipkan Pesan (Embed)</button>
+        <button class="mode-pill" id="pill-extract" onclick="switchIwmTab('extract')">🔍 Ekstrak Pesan (Extract)</button>
+      </div>
+
+      <!-- SUB-VIEW: EMBED -->
+      <div id="iwm-view-embed" style="display:flex;flex-direction:column;gap:1.5rem;">
+        <div class="controls-row">
+          <div class="ctrl-group" style="flex:1;min-width:260px;">
+            <span class="ctrl-label">Teks Rahasia yang Akan Disisipkan</span>
+            <input type="text" id="iwm-secret-input" value="2511095 - Bilal Shabirin" placeholder="Ketik pesan rahasia di sini...">
+          </div>
+        </div>
+
+        <div class="io-grid">
+          <div class="io-box">
+            <div class="io-header">
+              <span class="io-title in-label">FOTO COVER (UPLOAD)</span>
+              <button class="btn btn-ghost btn-icon" onclick="document.getElementById('iwm-embed-file').click()">Pilih Foto</button>
+            </div>
+            <div class="upload-zone" onclick="document.getElementById('iwm-embed-file').click()">
+              <input type="file" id="iwm-embed-file" class="file-input-hidden" accept="image/*" onchange="handleIwmEmbedUpload(event)">
+              <div class="upload-placeholder" id="iwm-embed-placeholder">
+                <div class="upload-icon-circle">📤</div>
+                <strong>Klik untuk unggah foto cover</strong>
+                <span style="font-size:13px">Output akan disimpan sebagai PNG lossless</span>
+              </div>
+              <img id="iwm-embed-img" class="preview-img" alt="Cover Image">
+            </div>
+          </div>
+
+          <div class="io-box">
+            <div class="io-header">
+              <span class="io-title out-label">FOTO STEGO (TERISI PESAN)</span>
+              <span class="io-count" id="iwm-embed-status">Menunggu proses</span>
+            </div>
+            <div class="upload-zone" style="cursor:default">
+              <div class="upload-placeholder" id="iwm-out-placeholder">
+                <div class="upload-icon-circle">🛡️</div>
+                <span>Gambar hasil penyisipan akan muncul di sini</span>
+              </div>
+              <canvas id="iwm-canvas" class="preview-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="processInvisibleEmbed()">Sisipkan Watermark</button>
+          <button class="btn btn-secondary" id="iwm-download-btn" onclick="downloadInvisibleWatermark()" disabled>Unduh Foto Stego (.PNG)</button>
+          <div class="sep"></div>
+          <button class="btn btn-ghost" onclick="resetInvisibleEmbed()">Bersihkan</button>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW: EXTRACT -->
+      <div id="iwm-view-extract" style="display:none;flex-direction:column;gap:1.5rem;">
+        <div class="io-grid">
+          <div class="io-box">
+            <div class="io-header">
+              <span class="io-title in-label">UNGGAH FOTO BER-WATERMARK</span>
+              <button class="btn btn-ghost btn-icon" onclick="document.getElementById('iwm-extract-file').click()">Pilih Foto PNG</button>
+            </div>
+            <div class="upload-zone" onclick="document.getElementById('iwm-extract-file').click()">
+              <input type="file" id="iwm-extract-file" class="file-input-hidden" accept="image/png,image/*" onchange="handleIwmExtractUpload(event)">
+              <div class="upload-placeholder" id="iwm-extract-placeholder">
+                <div class="upload-icon-circle">🔎</div>
+                <strong>Unggah file PNG hasil proses</strong>
+                <span style="font-size:13px">Hindari file yang dikompresi ulang (WhatsApp/JPG)</span>
+              </div>
+              <img id="iwm-extract-img" class="preview-img" alt="Stego Image">
+            </div>
+          </div>
+
+          <div class="io-box">
+            <div class="io-header">
+              <span class="io-title out-label">PESAN TERSEMBUNYI</span>
+              <button class="btn btn-ghost btn-icon" onclick="copyResult('iwm-extracted-out')">Salin</button>
+            </div>
+            <div class="io-result empty" id="iwm-extracted-out">Teks yang diekstrak dari piksel foto akan muncul di sini...</div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="processInvisibleExtract()">Ekstrak Pesan</button>
+          <div class="sep"></div>
+          <button class="btn btn-ghost" onclick="resetInvisibleExtract()">Bersihkan</button>
+        </div>
+      </div>
+    </div>
+
   </div>
 </main>
 
-<div class="toast" id="toast">✨ Hasil disalin ke clipboard!</div>
+<div class="toast" id="toast">✨ Berhasil!</div>
 
 <script>
 const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 let monoKey = [];
 
 // ── Tab navigation ──────────────────────────────────────
-function setMethod(m) {
+function setMethod(m, btnEl) {
   document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
   document.getElementById('pane-' + m).classList.add('active');
   document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
-  event.currentTarget.classList.add('active');
+  if (btnEl) btnEl.classList.add('active');
 }
 
 // ── Caesar Cipher ────────────────────────────────────────
@@ -500,11 +697,6 @@ function rot13(str) {
   });
 }
 function rot13Auto() {
-  const mode = document.getElementById('rot13-mode').value;
-  const enc = mode === 'enc';
-  document.getElementById('rot13-in-label').textContent  = enc ? 'INPUT'  : 'INPUT';
-  document.getElementById('rot13-out-label').textContent = enc ? 'OUTPUT' : 'OUTPUT';
-
   const txt = document.getElementById('rot13-in').value;
   document.getElementById('rot13-count').textContent = txt.length + ' karakter';
   const el = document.getElementById('rot13-out');
@@ -538,10 +730,6 @@ function vigenere(str, key, dir) {
 }
 function vigenereAuto() {
   const mode = document.getElementById('vigenere-mode').value;
-  const enc = mode === 'enc';
-  document.getElementById('vigenere-in-label').textContent  = enc ? 'INPUT'  : 'INPUT';
-  document.getElementById('vigenere-out-label').textContent = enc ? 'OUTPUT' : 'OUTPUT';
-
   const txt = document.getElementById('vigenere-in').value;
   const key = document.getElementById('vigenere-key').value;
   document.getElementById('vigenere-count').textContent = txt.length + ' karakter';
@@ -604,10 +792,6 @@ function atbash(str) {
   });
 }
 function atbashAuto() {
-  const enc = document.getElementById('atbash-mode').value === 'enc';
-  document.getElementById('atbash-in-label').textContent  = enc ? 'INPUT'  : 'INPUT';
-  document.getElementById('atbash-out-label').textContent = enc ? 'OUTPUT' : 'OUTPUT';
-
   const txt = document.getElementById('atbash-in').value;
   document.getElementById('atbash-count').textContent = txt.length + ' karakter';
   const el = document.getElementById('atbash-out');
@@ -616,14 +800,349 @@ function atbashAuto() {
   el.className = 'io-result';
 }
 
+// ── VISIBLE WATERMARK ────────────────────────────────────
+let vwmLoadedImage = null;
+
+function handleVwmUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const img = new Image();
+    img.onload = function() {
+      vwmLoadedImage = img;
+      const preview = document.getElementById('vwm-source-img');
+      preview.src = ev.target.result;
+      preview.classList.add('has-img');
+      document.getElementById('vwm-placeholder').style.display = 'none';
+      showToast('📷 Foto berhasil dimuat!');
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function processVisibleWatermark() {
+  if (!vwmLoadedImage) {
+    showToast('⚠️ Silakan unggah foto terlebih dahulu!');
+    return;
+  }
+  const text = document.getElementById('vwm-text').value.trim() || '2511095 - Bilal Shabirin';
+  const pattern = document.getElementById('vwm-pattern').value;
+  const opacity = (parseInt(document.getElementById('vwm-opacity').value) || 35) / 100;
+
+  const canvas = document.getElementById('vwm-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = vwmLoadedImage.naturalWidth;
+  canvas.height = vwmLoadedImage.naturalHeight;
+
+  // Gambar foto asli
+  ctx.drawImage(vwmLoadedImage, 0, 0);
+
+  // Konfigurasi teks miring (diagonal)
+  const baseSize = Math.max(20, Math.round(canvas.width / 26));
+  ctx.font = `italic 800 ${baseSize}px 'Nunito', sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  const angle = -28 * (Math.PI / 180); // Miring -28 derajat
+
+  if (pattern === 'center') {
+    const bigSize = Math.max(28, Math.round(canvas.width / 15));
+    ctx.font = `italic 800 ${bigSize}px 'Nunito', sans-serif`;
+    ctx.save();
+    ctx.translate(canvas.width / 2, canvas.height / 2);
+    ctx.rotate(angle);
+    // Bayangan tipis agar terbaca di latar terang maupun gelap
+    ctx.fillStyle = `rgba(0, 0, 0, ${opacity * 0.65})`;
+    ctx.fillText(text, 2, 2);
+    ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
+    ctx.fillText(text, 0, 0);
+    ctx.restore();
+  } else {
+    // Pola berulang diagonal memenuhi foto
+    const textMetrics = ctx.measureText(text);
+    const stepX = textMetrics.width + baseSize * 2.5;
+    const stepY = baseSize * 4.2;
+    const diag = Math.hypot(canvas.width, canvas.height);
+
+    ctx.save();
+    ctx.translate(canvas.width / 2, canvas.height / 2);
+    ctx.rotate(angle);
+
+    for (let y = -diag; y <= diag; y += stepY) {
+      const offsetX = (Math.round(y / stepY) % 2 === 0) ? 0 : stepX / 2;
+      for (let x = -diag; x <= diag; x += stepX) {
+        ctx.fillStyle = `rgba(0, 0, 0, ${opacity * 0.6})`;
+        ctx.fillText(text, x + offsetX + 2, y + 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
+        ctx.fillText(text, x + offsetX, y);
+      }
+    }
+    ctx.restore();
+  }
+
+  canvas.classList.add('has-img');
+  document.getElementById('vwm-out-placeholder').style.display = 'none';
+  document.getElementById('vwm-res-info').textContent = `${canvas.width} × ${canvas.height} px`;
+  document.getElementById('vwm-download-btn').disabled = false;
+  showToast('✨ Visible watermark berhasil diterapkan!');
+}
+
+function downloadVisibleWatermark() {
+  const canvas = document.getElementById('vwm-canvas');
+  if (!canvas.classList.contains('has-img')) return;
+  const link = document.createElement('a');
+  link.download = 'CipherLab_Visible_Watermark.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  showToast('⬇️ Foto ber-watermark diunduh!');
+}
+
+function resetVisibleWatermark() {
+  vwmLoadedImage = null;
+  document.getElementById('vwm-file').value = '';
+  const img = document.getElementById('vwm-source-img');
+  img.src = '';
+  img.classList.remove('has-img');
+  document.getElementById('vwm-placeholder').style.display = 'flex';
+
+  const canvas = document.getElementById('vwm-canvas');
+  canvas.classList.remove('has-img');
+  document.getElementById('vwm-out-placeholder').style.display = 'flex';
+  document.getElementById('vwm-res-info').textContent = 'Belum diproses';
+  document.getElementById('vwm-download-btn').disabled = true;
+}
+
+// ── INVISIBLE WATERMARK (LSB STEGANOGRAPHY) ──────────────
+let iwmEmbedImage = null;
+let iwmExtractImage = null;
+const STEGO_MAGIC = 'CLAB::'; // Penanda header validitas pesan
+
+function switchIwmTab(tab) {
+  const isEmbed = tab === 'embed';
+  document.getElementById('pill-embed').classList.toggle('active', isEmbed);
+  document.getElementById('pill-extract').classList.toggle('active', !isEmbed);
+  document.getElementById('iwm-view-embed').style.display = isEmbed ? 'flex' : 'none';
+  document.getElementById('iwm-view-extract').style.display = isEmbed ? 'none' : 'flex';
+}
+
+function handleIwmEmbedUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const img = new Image();
+    img.onload = function() {
+      iwmEmbedImage = img;
+      const preview = document.getElementById('iwm-embed-img');
+      preview.src = ev.target.result;
+      preview.classList.add('has-img');
+      document.getElementById('iwm-embed-placeholder').style.display = 'none';
+      showToast('📷 Foto cover siap disisipi pesan!');
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function processInvisibleEmbed() {
+  if (!iwmEmbedImage) {
+    showToast('⚠️ Unggah foto cover terlebih dahulu!');
+    return;
+  }
+  const secretText = document.getElementById('iwm-secret-input').value;
+  if (!secretText) {
+    showToast('⚠️ Isi teks rahasia yang ingin disisipkan!');
+    return;
+  }
+
+  const canvas = document.getElementById('iwm-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = iwmEmbedImage.naturalWidth;
+  canvas.height = iwmEmbedImage.naturalHeight;
+  ctx.drawImage(iwmEmbedImage, 0, 0);
+
+  const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const data = imgData.data;
+
+  // Encode UTF-8 bytes dengan header magic + panjang 32-bit
+  const encoder = new TextEncoder();
+  const payloadBytes = encoder.encode(STEGO_MAGIC + secretText);
+  const totalBits = (4 + payloadBytes.length) * 8;
+  const maxCapacityBits = (data.length / 4) * 3; // Menggunakan kanal R, G, B
+
+  if (totalBits > maxCapacityBits) {
+    showToast('❌ Ukuran gambar terlalu kecil untuk menampung teks ini!');
+    return;
+  }
+
+  // Susun bit array: 32-bit panjang byte + payload bytes
+  const bits = [];
+  const len = payloadBytes.length;
+  for (let i = 31; i >= 0; i--) {
+    bits.push((len >>> i) & 1);
+  }
+  for (let b of payloadBytes) {
+    for (let i = 7; i >= 0; i--) {
+      bits.push((b >>> i) & 1);
+    }
+  }
+
+  // Sisipkan bit ke LSB kanal R, G, B (lewati kanal Alpha di indeks % 4 === 3)
+  let bitIdx = 0;
+  for (let i = 0; i < data.length && bitIdx < bits.length; i++) {
+    if (i % 4 === 3) continue; // Pertahankan opacity alpha penuh
+    data[i] = (data[i] & 0xFE) | bits[bitIdx];
+    bitIdx++;
+  }
+
+  ctx.putImageData(imgData, 0, 0);
+  canvas.classList.add('has-img');
+  document.getElementById('iwm-out-placeholder').style.display = 'none';
+  document.getElementById('iwm-embed-status').textContent = `${payloadBytes.length - STEGO_MAGIC.length} byte tersisip`;
+  document.getElementById('iwm-download-btn').disabled = false;
+  showToast('🔒 Pesan berhasil disisipkan ke piksel foto!');
+}
+
+function downloadInvisibleWatermark() {
+  const canvas = document.getElementById('iwm-canvas');
+  if (!canvas.classList.contains('has-img')) return;
+  const link = document.createElement('a');
+  link.download = 'CipherLab_Stego_Watermark.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  showToast('⬇️ Foto Stego (.PNG) berhasil diunduh!');
+}
+
+function resetInvisibleEmbed() {
+  iwmEmbedImage = null;
+  document.getElementById('iwm-embed-file').value = '';
+  const img = document.getElementById('iwm-embed-img');
+  img.src = '';
+  img.classList.remove('has-img');
+  document.getElementById('iwm-embed-placeholder').style.display = 'flex';
+
+  const canvas = document.getElementById('iwm-canvas');
+  canvas.classList.remove('has-img');
+  document.getElementById('iwm-out-placeholder').style.display = 'flex';
+  document.getElementById('iwm-embed-status').textContent = 'Menunggu proses';
+  document.getElementById('iwm-download-btn').disabled = true;
+}
+
+function handleIwmExtractUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const img = new Image();
+    img.onload = function() {
+      iwmExtractImage = img;
+      const preview = document.getElementById('iwm-extract-img');
+      preview.src = ev.target.result;
+      preview.classList.add('has-img');
+      document.getElementById('iwm-extract-placeholder').style.display = 'none';
+      showToast('📷 Foto siap diekstrak!');
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function processInvisibleExtract() {
+  if (!iwmExtractImage) {
+    showToast('⚠️ Unggah foto yang ingin diekstrak terlebih dahulu!');
+    return;
+  }
+
+  const tempCanvas = document.createElement('canvas');
+  const ctx = tempCanvas.getContext('2d');
+  tempCanvas.width = iwmExtractImage.naturalWidth;
+  tempCanvas.height = iwmExtractImage.naturalHeight;
+  ctx.drawImage(iwmExtractImage, 0, 0);
+
+  const data = ctx.getImageData(0, 0, tempCanvas.width, tempCanvas.height).data;
+  const outEl = document.getElementById('iwm-extracted-out');
+
+  // Ekstrak 32 bit pertama untuk membaca panjang pesan
+  let bitCount = 0;
+  let msgLen = 0;
+  let pixelCursor = 0;
+
+  while (bitCount < 32 && pixelCursor < data.length) {
+    if (pixelCursor % 4 !== 3) {
+      msgLen = (msgLen << 1) | (data[pixelCursor] & 1);
+      bitCount++;
+    }
+    pixelCursor++;
+  }
+
+  // Validasi kewajaran panjang byte
+  const maxBytes = Math.floor(((data.length / 4) * 3) / 8) - 4;
+  if (msgLen <= 0 || msgLen > maxBytes) {
+    outEl.textContent = 'Tidak ditemukan watermark tersembunyi yang valid pada foto ini.';
+    outEl.className = 'io-result empty';
+    showToast('⚠️ Tidak ada pesan terdeteksi');
+    return;
+  }
+
+  const extractedBytes = new Uint8Array(msgLen);
+  for (let b = 0; b < msgLen; b++) {
+    let byteVal = 0;
+    let bitsRead = 0;
+    while (bitsRead < 8 && pixelCursor < data.length) {
+      if (pixelCursor % 4 !== 3) {
+        byteVal = (byteVal << 1) | (data[pixelCursor] & 1);
+        bitsRead++;
+      }
+      pixelCursor++;
+    }
+    extractedBytes[b] = byteVal;
+  }
+
+  try {
+    const decoder = new TextDecoder();
+    const decodedText = decoder.decode(extractedBytes);
+
+    if (!decodedText.startsWith(STEGO_MAGIC)) {
+      outEl.textContent = 'Tidak ditemukan signature watermark CipherLab pada foto ini.';
+      outEl.className = 'io-result empty';
+      showToast('⚠️ Signature tidak cocok');
+      return;
+    }
+
+    const cleanMessage = decodedText.slice(STEGO_MAGIC.length);
+    outEl.textContent = cleanMessage;
+    outEl.className = 'io-result';
+    showToast('🔓 Pesan rahasia berhasil diekstrak!');
+  } catch (err) {
+    outEl.textContent = 'Gagal mendekode data piksel.';
+    outEl.className = 'io-result empty';
+  }
+}
+
+function resetInvisibleExtract() {
+  iwmExtractImage = null;
+  document.getElementById('iwm-extract-file').value = '';
+  const img = document.getElementById('iwm-extract-img');
+  img.src = '';
+  img.classList.remove('has-img');
+  document.getElementById('iwm-extract-placeholder').style.display = 'flex';
+
+  const outEl = document.getElementById('iwm-extracted-out');
+  outEl.textContent = 'Teks yang diekstrak dari piksel foto akan muncul di sini...';
+  outEl.className = 'io-result empty';
+}
+
 // ── Helpers ──────────────────────────────────────────────
 function copyResult(id) {
   const txt = document.getElementById(id).textContent;
-  if (!txt || txt.includes('muncul di sini')) return;
-  navigator.clipboard.writeText(txt).then(() => showToast());
+  if (!txt || txt.includes('muncul di sini') || txt.includes('Tidak ditemukan')) return;
+  navigator.clipboard.writeText(txt).then(() => showToast('✨ Hasil disalin ke clipboard!'));
 }
-function showToast() {
+function showToast(msg) {
   const t = document.getElementById('toast');
+  if (msg) t.textContent = msg;
   t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2500);
 }
