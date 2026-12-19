@@ -1,1252 +1,2393 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CipherLab — Enkripsi Klasik & Steganografi</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>CipherLab — Enkripsi Klasik & Steganografi</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-/* TEMA SAGE GREEN & TERRACOTTA */
-:root {
-  --bg-main: #f6f5f0;       
-  --bg-section: #e0e5df;    
-  --bg-darker: #c5d0c3;     
-  --surface: #ffffff;
-  --accent-orange: #e58253; 
-  --accent-orange-hover: #d26e40;
-  --accent-green: #7d9679;  
-  --text-main: #2d332c;
-  --text-muted: #6b7569;
-  --border: #d2d8d1;
-  --font: 'Nunito', system-ui, sans-serif;
-  --mono: 'Space Mono', monospace;
-  --radius-btn: 30px;
-  --radius-card: 24px;
-  --shadow: 0 10px 40px rgba(125, 150, 121, 0.1);
-  padding-top: env(safe-area-inset-top,0px);
-  padding-bottom: env(safe-area-inset-bottom,0px);
-}
+      /* TEMA SAGE GREEN & TERRACOTTA */
+      :root {
+        --bg-main: #f6f5f0;
+        --bg-section: #e0e5df;
+        --bg-darker: #c5d0c3;
+        --surface: #ffffff;
+        --accent-orange: #e58253;
+        --accent-orange-hover: #d26e40;
+        --accent-green: #7d9679;
+        --text-main: #2d332c;
+        --text-muted: #6b7569;
+        --border: #d2d8d1;
+        --font: "Nunito", system-ui, sans-serif;
+        --mono: "Space Mono", monospace;
+        --radius-btn: 30px;
+        --radius-card: 24px;
+        --shadow: 0 10px 40px rgba(125, 150, 121, 0.1);
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
 
-html,body{height:100%;background:var(--bg-main);color:var(--text-main);font-family:var(--font);font-size:16px;line-height:1.6;}
-body{display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden;}
+      html,
+      body {
+        height: 100%;
+        background: var(--bg-main);
+        color: var(--text-main);
+        font-family: var(--font);
+        font-size: 16px;
+        line-height: 1.6;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
 
-/* Navbar */
-header{padding:1.5rem 2rem;background:var(--bg-main);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;z-index:10;}
-.logo-wrap {display:flex;align-items:center;gap:12px;}
-.logo-mark{width:42px;height:42px;border-radius:50%;background:var(--accent-green);display:flex;align-items:center;justify-content:center;}
-.logo-mark svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.logo-text{font-size:20px;font-weight:800;color:var(--text-main);line-height:1.1;}
-.logo-sub{font-size:13px;color:var(--text-muted);}
-.header-right {display:flex;align-items:center;gap:16px;}
-.badge{font-size:12px;font-weight:700;color:var(--accent-orange);background:rgba(229, 130, 83, 0.15);padding:6px 14px;border-radius:var(--radius-btn);}
+      /* Navbar */
+      header {
+        padding: 1.5rem 2rem;
+        background: var(--bg-main);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-shrink: 0;
+        z-index: 10;
+      }
+      .logo-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo-mark {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: var(--accent-green);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .logo-mark svg {
+        width: 22px;
+        height: 22px;
+        stroke: #fff;
+        fill: none;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .logo-text {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--text-main);
+        line-height: 1.1;
+      }
+      .logo-sub {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .badge {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--accent-orange);
+        background: rgba(229, 130, 83, 0.15);
+        padding: 6px 14px;
+        border-radius: var(--radius-btn);
+      }
 
-/* Layout Main */
-main{flex:1;display:grid;grid-template-columns:270px 1fr;gap:2rem;padding: 1rem 2rem 2rem 2rem;}
+      /* Layout Main */
+      main {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 270px 1fr;
+        gap: 2rem;
+        padding: 1rem 2rem 2rem 2rem;
+      }
 
-/* Sidebar */
-aside{background:var(--surface);border-radius:var(--radius-card);padding:1.5rem;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);}
-.aside-label{font-size:13px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;padding:0 8px;margin-bottom:4px;margin-top:8px}
-.aside-label:first-child{margin-top:0}
-.method-btn{width:100%;text-align:left;padding:12px 16px;border-radius:20px;border:none;background:transparent;color:var(--text-muted);font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all .3s ease}
-.method-btn:hover{background:var(--bg-main);color:var(--text-main);}
-.method-btn.active{background:var(--accent-green);color:#fff;box-shadow: 0 8px 20px rgba(125, 150, 121, 0.3);}
-.method-btn .icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;background:var(--bg-section);color:var(--text-main);flex-shrink:0;}
-.method-btn.active .icon{background:rgba(255,255,255,0.2);color:#fff;}
+      /* Sidebar */
+      aside {
+        background: var(--surface);
+        border-radius: var(--radius-card);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        box-shadow: var(--shadow);
+      }
+      .aside-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 0 8px;
+        margin-bottom: 4px;
+        margin-top: 8px;
+      }
+      .aside-label:first-child {
+        margin-top: 0;
+      }
+      .method-btn {
+        width: 100%;
+        text-align: left;
+        padding: 12px 16px;
+        border-radius: 20px;
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        font-family: var(--font);
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: all 0.3s ease;
+      }
+      .method-btn:hover {
+        background: var(--bg-main);
+        color: var(--text-main);
+      }
+      .method-btn.active {
+        background: var(--accent-green);
+        color: #fff;
+        box-shadow: 0 8px 20px rgba(125, 150, 121, 0.3);
+      }
+      .method-btn .icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        background: var(--bg-section);
+        color: var(--text-main);
+        flex-shrink: 0;
+      }
+      .method-btn.active .icon {
+        background: rgba(255, 255, 255, 0.2);
+        color: #fff;
+      }
 
-aside hr{border:none;border-top:2px dashed var(--border);margin:12px 0}
-.info-side{padding:16px;border-radius:20px;background:var(--bg-section);font-size:13px;color:var(--text-main);margin-top:auto;}
-.info-side strong{color:var(--accent-green);font-weight:800;display:block;margin-bottom:12px;font-size:15px;}
-.info-row {display:flex;justify-content:space-between;margin-bottom:8px;font-weight:600;}
-.info-row span:first-child {color:var(--text-muted);font-weight:700;}
+      aside hr {
+        border: none;
+        border-top: 2px dashed var(--border);
+        margin: 12px 0;
+      }
+      .info-side {
+        padding: 16px;
+        border-radius: 20px;
+        background: var(--bg-section);
+        font-size: 13px;
+        color: var(--text-main);
+        margin-top: auto;
+      }
+      .info-side strong {
+        color: var(--accent-green);
+        font-weight: 800;
+        display: block;
+        margin-bottom: 12px;
+        font-size: 15px;
+      }
+      .info-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+      .info-row span:first-child {
+        color: var(--text-muted);
+        font-weight: 700;
+      }
 
-/* Content */
-.content{background:var(--surface);border-radius:var(--radius-card);padding:2.5rem;box-shadow:var(--shadow);position:relative;overflow:hidden;}
-.pane{display:none;flex-direction:column;gap:1.5rem;animation:fadeIn .4s ease}
-.pane.active{display:flex}
-@keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+      /* Content */
+      .content {
+        background: var(--surface);
+        border-radius: var(--radius-card);
+        padding: 2.5rem;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+      .pane {
+        display: none;
+        flex-direction: column;
+        gap: 1.5rem;
+        animation: fadeIn 0.4s ease;
+      }
+      .pane.active {
+        display: flex;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
 
-.pane-title{font-size:28px;font-weight:800;color:var(--accent-green);}
-.pane-desc{font-size:15px;color:var(--text-muted);max-width:740px;line-height:1.7}
+      .pane-title {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--accent-green);
+      }
+      .pane-desc {
+        font-size: 15px;
+        color: var(--text-muted);
+        max-width: 760px;
+        line-height: 1.7;
+      }
 
-.formula{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:14px;font-weight:700;color:var(--accent-green);background:var(--bg-section);padding:10px 20px;border-radius:var(--radius-btn);margin-top:10px}
+      .formula {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--accent-green);
+        background: var(--bg-section);
+        padding: 10px 20px;
+        border-radius: var(--radius-btn);
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
 
-/* Controls */
-.controls-row{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;background:var(--bg-main);padding:1.5rem;border-radius:20px;}
-.ctrl-group{display:flex;flex-direction:column;gap:8px}
-.ctrl-label{font-size:13px;color:var(--text-muted);font-weight:700;}
-input[type=number],input[type=text],select{background:var(--surface);border:2px solid var(--border);color:var(--text-main);font-family:var(--font);font-size:15px;font-weight:600;padding:12px 18px;border-radius:var(--radius-btn);outline:none;transition:all .2s ease}
-input[type=number]{width:100px}
-input[type=number]:focus,input[type=text]:focus,select:focus{border-color:var(--accent-green);}
-select{min-width:220px;cursor:pointer}
-input[type=range]{accent-color:var(--accent-orange);cursor:pointer;height:38px;}
+      /* Controls */
+      .controls-row {
+        display: flex;
+        gap: 16px;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        background: var(--bg-main);
+        padding: 1.5rem;
+        border-radius: 20px;
+      }
+      .ctrl-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .ctrl-label {
+        font-size: 13px;
+        color: var(--text-muted);
+        font-weight: 700;
+      }
+      input[type="number"],
+      input[type="text"],
+      select {
+        background: var(--surface);
+        border: 2px solid var(--border);
+        color: var(--text-main);
+        font-family: var(--font);
+        font-size: 15px;
+        font-weight: 600;
+        padding: 12px 18px;
+        border-radius: var(--radius-btn);
+        outline: none;
+        transition: all 0.2s ease;
+      }
+      input[type="number"] {
+        width: 110px;
+      }
+      input[type="number"]:focus,
+      input[type="text"]:focus,
+      select:focus {
+        border-color: var(--accent-green);
+      }
+      select {
+        min-width: 210px;
+        cursor: pointer;
+      }
+      input[type="range"] {
+        accent-color: var(--accent-orange);
+        cursor: pointer;
+        height: 38px;
+      }
 
-/* IO Grid */
-.io-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.io-box{background:var(--bg-main);border:2px solid var(--bg-section);border-radius:20px;display:flex;flex-direction:column;transition:all .3s ease;overflow:hidden;}
-.io-box:focus-within{border-color:var(--accent-green);background:var(--surface);box-shadow:var(--shadow);}
-.io-header{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--bg-section);}
-.io-title{font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;}
-.io-title.in-label{color:var(--text-muted)}
-.io-title.out-label{color:var(--accent-orange)}
-.io-count{font-size:12px;color:var(--text-muted);font-weight:700;}
-textarea{flex:1;background:transparent;border:none;color:var(--text-main);font-family:var(--mono);font-size:15px;padding:20px;resize:none;outline:none;min-height:200px}
-.io-result{flex:1;font-family:var(--mono);font-size:15px;padding:20px;min-height:200px;word-break:break-all;white-space:pre-wrap;color:var(--text-main);}
-.io-result.empty{color:var(--text-muted);font-style:italic;}
+      /* IO Grid */
+      .io-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .io-box {
+        background: var(--bg-main);
+        border: 2px solid var(--bg-section);
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.3s ease;
+        overflow: hidden;
+      }
+      .io-box:focus-within {
+        border-color: var(--accent-green);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+      .io-header {
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid var(--bg-section);
+      }
+      .io-title {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .io-title.in-label {
+        color: var(--text-muted);
+      }
+      .io-title.out-label {
+        color: var(--accent-orange);
+      }
+      .io-count {
+        font-size: 12px;
+        color: var(--text-muted);
+        font-weight: 700;
+      }
+      textarea {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: var(--text-main);
+        font-family: var(--mono);
+        font-size: 15px;
+        padding: 20px;
+        resize: none;
+        outline: none;
+        min-height: 200px;
+      }
+      .io-result {
+        flex: 1;
+        font-family: var(--mono);
+        font-size: 14px;
+        padding: 20px;
+        min-height: 200px;
+        word-break: break-word;
+        white-space: pre-wrap;
+        color: var(--text-main);
+      }
+      .io-result.empty {
+        color: var(--text-muted);
+        font-style: italic;
+      }
 
-/* Image / Watermark Specific Styling */
-.wm-switcher-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:var(--bg-main);padding:10px 14px;border-radius:20px;border:2px solid var(--bg-section);}
-.upload-zone{padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:260px;text-align:center;cursor:pointer;position:relative;}
-.upload-zone:hover{background:rgba(125, 150, 121, 0.05);}
-.upload-placeholder{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text-muted);}
-.upload-icon-circle{width:54px;height:54px;border-radius:50%;background:var(--bg-section);color:var(--accent-green);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:4px;}
-.preview-img, .preview-canvas{max-width:100%;max-height:320px;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,0.08);object-fit:contain;display:none;}
-.preview-img.has-img, .preview-canvas.has-img{display:block;}
-.file-input-hidden{display:none;}
+      .cipher-preview-strip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        background: var(--bg-main);
+        border: 2px dashed var(--border);
+        border-radius: 16px;
+        padding: 12px 18px;
+        font-size: 13px;
+      }
+      .cipher-preview-strip code {
+        font-family: var(--mono);
+        font-weight: 700;
+        color: var(--accent-orange);
+        background: var(--surface);
+        padding: 4px 10px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        word-break: break-all;
+      }
 
-/* Mode Pills */
-.mode-pills{display:inline-flex;background:var(--surface);padding:4px;border-radius:var(--radius-btn);border:2px solid var(--border);gap:6px;align-self:flex-start;}
-.mode-pill{padding:9px 20px;border-radius:var(--radius-btn);border:none;background:transparent;font-family:var(--font);font-size:14px;font-weight:800;color:var(--text-muted);cursor:pointer;transition:all .2s ease;}
-.mode-pill.active{background:var(--accent-green);color:#fff;box-shadow:0 4px 12px rgba(125,150,121,0.25);}
-.mode-pill.sub-pill.active{background:var(--accent-orange);color:#fff;box-shadow:0 4px 12px rgba(229,130,83,0.25);}
+      /* Image / Watermark Specific Styling */
+      .wm-switcher-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        background: var(--bg-main);
+        padding: 10px 14px;
+        border-radius: 20px;
+        border: 2px solid var(--bg-section);
+      }
+      .upload-zone {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 260px;
+        text-align: center;
+        cursor: pointer;
+        position: relative;
+      }
+      .upload-zone:hover {
+        background: rgba(125, 150, 121, 0.05);
+      }
+      .upload-placeholder {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-muted);
+      }
+      .upload-icon-circle {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: var(--bg-section);
+        color: var(--accent-green);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 4px;
+      }
+      .preview-img,
+      .preview-canvas {
+        max-width: 100%;
+        max-height: 320px;
+        border-radius: 14px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        object-fit: contain;
+        display: none;
+      }
+      .preview-img.has-img,
+      .preview-canvas.has-img {
+        display: block;
+      }
+      .file-input-hidden {
+        display: none;
+      }
 
-/* Buttons */
-.action-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:0.5rem;}
-button.btn, a.btn{padding:12px 28px;border-radius:var(--radius-btn);border:none;font-family:var(--font);font-size:15px;font-weight:800;cursor:pointer;transition:all .2s ease;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;}
-button.btn-primary{background:var(--accent-orange);color:#fff;box-shadow:0 8px 20px rgba(229,130,83,0.3)}
-button.btn-primary:hover{background:var(--accent-orange-hover);transform:translateY(-2px)}
-button.btn-secondary{background:var(--accent-green);color:#fff;box-shadow:0 8px 20px rgba(125,150,121,0.3)}
-button.btn-secondary:hover{opacity:0.92;transform:translateY(-2px)}
-button.btn-secondary:disabled{background:var(--border);color:var(--text-muted);box-shadow:none;cursor:not-allowed;transform:none;}
-button.btn-ghost{background:var(--bg-section);color:var(--accent-green);}
-button.btn-ghost:hover{background:var(--bg-darker);color:var(--text-main);}
-button.btn-icon{padding:8px 16px;font-size:13px;}
-.sep{width:2px;height:24px;background:var(--border);margin:0 4px}
+      /* Mode Pills */
+      .mode-pills {
+        display: inline-flex;
+        background: var(--surface);
+        padding: 4px;
+        border-radius: var(--radius-btn);
+        border: 2px solid var(--border);
+        gap: 6px;
+        align-self: flex-start;
+      }
+      .mode-pill {
+        padding: 9px 20px;
+        border-radius: var(--radius-btn);
+        border: none;
+        background: transparent;
+        font-family: var(--font);
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .mode-pill.active {
+        background: var(--accent-green);
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(125, 150, 121, 0.25);
+      }
+      .mode-pill.sub-pill.active {
+        background: var(--accent-orange);
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(229, 130, 83, 0.25);
+      }
 
-/* Keymap & Rot */
-.keymap-wrap{background:var(--bg-main);border-radius:20px;padding:20px;}
-.keymap-title{font-size:14px;font-weight:800;color:var(--text-main);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
-.keymap-grid{display:grid;grid-template-columns:repeat(26,1fr);gap:6px}
-.km-cell{text-align:center;padding:8px 4px;border-radius:12px;background:var(--surface);border:2px solid var(--border);transition:all .2s}
-.km-plain{font-size:11px;color:var(--text-muted);font-weight:700;}
-.km-cipher{font-size:14px;font-family:var(--mono);font-weight:800;color:var(--accent-orange);margin-top:4px}
+      /* Buttons */
+      .action-row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 0.5rem;
+      }
+      button.btn,
+      a.btn {
+        padding: 12px 28px;
+        border-radius: var(--radius-btn);
+        border: none;
+        font-family: var(--font);
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      button.btn-primary {
+        background: var(--accent-orange);
+        color: #fff;
+        box-shadow: 0 8px 20px rgba(229, 130, 83, 0.3);
+      }
+      button.btn-primary:hover {
+        background: var(--accent-orange-hover);
+        transform: translateY(-2px);
+      }
+      button.btn-secondary {
+        background: var(--accent-green);
+        color: #fff;
+        box-shadow: 0 8px 20px rgba(125, 150, 121, 0.3);
+      }
+      button.btn-secondary:hover {
+        opacity: 0.92;
+        transform: translateY(-2px);
+      }
+      button.btn-secondary:disabled {
+        background: var(--border);
+        color: var(--text-muted);
+        box-shadow: none;
+        cursor: not-allowed;
+        transform: none;
+      }
+      button.btn-ghost {
+        background: var(--bg-section);
+        color: var(--accent-green);
+      }
+      button.btn-ghost:hover {
+        background: var(--bg-darker);
+        color: var(--text-main);
+      }
+      button.btn-icon {
+        padding: 8px 16px;
+        font-size: 13px;
+      }
+      .sep {
+        width: 2px;
+        height: 24px;
+        background: var(--border);
+        margin: 0 4px;
+      }
 
-.rot-visual{display:flex;gap:0;border-radius:20px;overflow:hidden;border:2px solid var(--bg-section);}
-.rot-row{flex:1;padding:16px;text-align:center;font-family:var(--mono);font-size:13px;background:var(--surface);}
-.rot-row:first-child{border-right:2px solid var(--bg-section);}
-.rot-row .rr-label{color:var(--text-muted);margin-bottom:8px;font-size:11px;font-weight:800;letter-spacing:1px}
-.rot-row .rr-chars{color:var(--text-main);letter-spacing:3px;font-weight:700;word-break:break-all;line-height:2}
+      /* Keymap & Rot */
+      .keymap-wrap {
+        background: var(--bg-main);
+        border-radius: 20px;
+        padding: 20px;
+      }
+      .keymap-title {
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--text-main);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .keymap-grid {
+        display: grid;
+        grid-template-columns: repeat(26, 1fr);
+        gap: 6px;
+      }
+      .km-cell {
+        text-align: center;
+        padding: 8px 4px;
+        border-radius: 12px;
+        background: var(--surface);
+        border: 2px solid var(--border);
+        transition: all 0.2s;
+      }
+      .km-plain {
+        font-size: 11px;
+        color: var(--text-muted);
+        font-weight: 700;
+      }
+      .km-cipher {
+        font-size: 14px;
+        font-family: var(--mono);
+        font-weight: 800;
+        color: var(--accent-orange);
+        margin-top: 4px;
+      }
 
-/* Toast */
-.toast{position:fixed;bottom:30px;right:30px;background:var(--accent-green);color:#fff;font-size:14px;font-weight:700;padding:14px 28px;border-radius:var(--radius-btn);opacity:0;transform:translateY(20px);transition:all .4s ease;pointer-events:none;box-shadow:var(--shadow);z-index:50}
-.toast.show{opacity:1;transform:translateY(0)}
+      .rot-visual {
+        display: flex;
+        gap: 0;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 2px solid var(--bg-section);
+      }
+      .rot-row {
+        flex: 1;
+        padding: 16px;
+        text-align: center;
+        font-family: var(--mono);
+        font-size: 13px;
+        background: var(--surface);
+      }
+      .rot-row:first-child {
+        border-right: 2px solid var(--bg-section);
+      }
+      .rot-row .rr-label {
+        color: var(--text-muted);
+        margin-bottom: 8px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+      }
+      .rot-row .rr-chars {
+        color: var(--text-main);
+        letter-spacing: 3px;
+        font-weight: 700;
+        word-break: break-all;
+        line-height: 2;
+      }
 
-@media(max-width:900px){
-  main{grid-template-columns:1fr;}
-  aside{flex-direction:row;overflow-x:auto;padding:1rem;}
-  .aside-label,.info-side,aside hr{display:none}
-  .method-btn{width:auto;white-space:nowrap;padding:10px 16px;}
-  .io-grid{grid-template-columns:1fr}
-  .keymap-grid{grid-template-columns:repeat(13,1fr);}
-}
-</style>
-</head>
-<body>
+      /* Toast */
+      .toast {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: var(--accent-green);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 14px 28px;
+        border-radius: var(--radius-btn);
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.4s ease;
+        pointer-events: none;
+        box-shadow: var(--shadow);
+        z-index: 50;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
 
-<header>
-  <div class="logo-wrap">
-    <div class="logo-mark">
-      <svg viewBox="0 0 24 24"><rect x="2" y="7" width="10" height="10" rx="2"/><rect x="12" y="7" width="10" height="10" rx="2"/><path d="M7 7V5a2 2 0 0 1 4 0v2M12 12h5"/></svg>
-    </div>
-    <div>
-      <div class="logo-text">CipherLab</div>
-      <div class="logo-sub">Enkripsi Klasik & Steganografi</div>
-    </div>
-  </div>
-  <div class="header-right">
-    <span class="badge">Kriptografi</span>
-  </div>
-</header>
-
-<main>
-  <aside>
-    <div class="aside-label">Enkripsi Teks</div>
-
-    <button class="method-btn active" onclick="setMethod('caesar', this)">
-      <div class="icon">🔀</div>
-      <div>
-        <div>Caesar Cipher</div>
-        <div style="font-size:12px;font-weight:400;margin-top:2px">Geser N posisi</div>
-      </div>
-    </button>
-
-    <button class="method-btn" onclick="setMethod('rot13', this)">
-      <div class="icon">🔄</div>
-      <div>
-        <div>ROT13</div>
-        <div style="font-size:12px;font-weight:400;margin-top:2px">Geser 13 posisi</div>
-      </div>
-    </button>
-
-    <button class="method-btn" onclick="setMethod('vigenere', this)">
-      <div class="icon">✨</div>
-      <div>
-        <div>Vigenère Cipher</div>
-        <div style="font-size:12px;font-weight:400;margin-top:2px">Geser dengan kunci</div>
-      </div>
-    </button>
-
-    <button class="method-btn" onclick="setMethod('mono', this)">
-      <div class="icon">🗝️</div>
-      <div>
-        <div>Monoalfabetik</div>
-        <div style="font-size:12px;font-weight:400;margin-top:2px">Substitusi acak</div>
-      </div>
-    </button>
-
-    <button class="method-btn" onclick="setMethod('atbash', this)">
-      <div class="icon">🪞</div>
-      <div>
-        <div>Atbash</div>
-        <div style="font-size:12px;font-weight:400;margin-top:2px">Alfabet dibalik</div>
-      </div>
-    </button>
-
-    <hr>
-    <div class="aside-label">Keamanan Gambar</div>
-
-    <button class="method-btn" onclick="setMethod('watermark', this)">
-      <div class="icon">🖼️</div>
-      <div>
-        <div>Image Watermark</div>
-        <div style="font-size:12px;font-weight:400;margin-top:2px">Visible &amp; Invisible</div>
-      </div>
-    </button>
-
-    <hr>
-
-    <div class="info-side">
-      <strong>Biodata</strong>
-      <div class="info-row"><span>Nama</span><span>Bilal</span></div>
-      <div class="info-row"><span>NIM</span><span style="font-family:var(--mono)">2511095</span></div>
-      <div class="info-row"><span>Kelas</span><span style="font-family:var(--mono)">IFB5J</span></div>
-      <div class="info-row"><span>Jurusan</span><span>Informatika</span></div>
-      <div class="info-row" style="flex-direction:column;gap:4px">
-        <span>Kampus</span>
-        <span style="text-align:left">Universitas Mulia Balikpapan</span>
-      </div>
-    </div>
-  </aside>
-
-  <div class="content">
-
-    <!-- CAESAR -->
-    <div class="pane active" id="pane-caesar">
-      <div class="pane-header">
-        <div class="pane-title">Caesar Cipher</div>
-        <div class="pane-desc">Setiap huruf digeser sebanyak N posisi dalam alfabet. Metode enkripsi paling awal yang tercatat dalam sejarah, digunakan Julius Caesar sekitar 58 SM.</div>
-        <div class="formula">E(x) = (x + n) mod 26 &nbsp;|&nbsp; D(x) = (x − n + 26) mod 26</div>
-      </div>
-
-      <div class="controls-row">
-        <div class="ctrl-group">
-          <span class="ctrl-label">Key Shift</span>
-          <input type="number" id="caesar-n" value="3" min="1" max="25" oninput="caesarAuto()">
+      @media (max-width: 900px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+        aside {
+          flex-direction: row;
+          overflow-x: auto;
+          padding: 1rem;
+        }
+        .aside-label,
+        .info-side,
+        aside hr {
+          display: none;
+        }
+        .method-btn {
+          width: auto;
+          white-space: nowrap;
+          padding: 10px 16px;
+        }
+        .io-grid {
+          grid-template-columns: 1fr;
+        }
+        .keymap-grid {
+          grid-template-columns: repeat(13, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo-wrap">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="7" width="10" height="10" rx="2" />
+            <rect x="12" y="7" width="10" height="10" rx="2" />
+            <path d="M7 7V5a2 2 0 0 1 4 0v2M12 12h5" />
+          </svg>
         </div>
-        <div class="ctrl-group">
-          <span class="ctrl-label">Mode</span>
-          <select id="caesar-mode" onchange="caesarAuto()">
-            <option value="enc">Enkripsi (Plaintext → Ciphertext)</option>
-            <option value="dec">Dekripsi (Ciphertext → Plaintext)</option>
-          </select>
+        <div>
+          <div class="logo-text">CipherLab</div>
+          <div class="logo-sub">Enkripsi Klasik &amp; Steganografi</div>
         </div>
       </div>
-
-      <div class="io-grid">
-        <div class="io-box">
-          <div class="io-header">
-            <span class="io-title in-label">INPUT</span>
-            <span class="io-count" id="caesar-count">0 karakter</span>
-          </div>
-          <textarea id="caesar-in" placeholder="Ketik teks di sini..." oninput="caesarAuto()"></textarea>
-        </div>
-        <div class="io-box">
-          <div class="io-header">
-            <span class="io-title out-label">OUTPUT</span>
-            <button class="btn btn-ghost btn-icon" onclick="copyResult('caesar-out')">Salin</button>
-          </div>
-          <div class="io-result empty" id="caesar-out">Hasil akan muncul di sini...</div>
-        </div>
+      <div class="header-right">
+        <span class="badge">Kriptografi</span>
       </div>
+    </header>
 
-      <div class="action-row">
-        <button class="btn btn-primary" onclick="caesarAuto()">Proses</button>
-        <div class="sep"></div>
-        <button class="btn btn-ghost" onclick="swapIO('caesar-in','caesar-out');caesarAuto()">Balik IO</button>
-        <button class="btn btn-ghost" onclick="clearAll('caesar-in','caesar-out','caesar-count')">Bersihkan</button>
-      </div>
-    </div>
+    <main>
+      <aside>
+        <div class="aside-label">Enkripsi Teks</div>
 
-    <!-- ROT13 -->
-    <div class="pane" id="pane-rot13">
-      <div class="pane-header">
-        <div class="pane-title">ROT13</div>
-        <div class="pane-desc">Varian Caesar dengan shift tetap 13. Karena 13 × 2 = 26, enkripsi dan dekripsi menggunakan operasi yang sama.</div>
-        <div class="formula">ROT13(ROT13(x)) = x</div>
-      </div>
-
-      <div class="rot-visual">
-        <div class="rot-row"><div class="rr-label">A–M</div><div class="rr-chars">A B C D E F G H I J K L M</div></div>
-        <div class="rot-row" style="background:var(--bg-section)"><div class="rr-label" style="color:var(--accent-green)">↕ ROT13</div><div class="rr-chars" style="color:var(--accent-green)">N O P Q R S T U V W X Y Z</div></div>
-      </div>
-
-      <div class="controls-row">
-        <div class="ctrl-group">
-          <span class="ctrl-label">Mode</span>
-          <select id="rot13-mode" onchange="rot13Auto()">
-            <option value="enc">Enkripsi</option>
-            <option value="dec">Dekripsi</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="io-grid">
-        <div class="io-box">
-          <div class="io-header">
-            <span class="io-title in-label" id="rot13-in-label">INPUT</span>
-            <span class="io-count" id="rot13-count">0 karakter</span>
-          </div>
-          <textarea id="rot13-in" placeholder="Ketik teks di sini..." oninput="rot13Auto()"></textarea>
-        </div>
-        <div class="io-box">
-          <div class="io-header">
-            <span class="io-title out-label" id="rot13-out-label">OUTPUT</span>
-            <button class="btn btn-ghost btn-icon" onclick="copyResult('rot13-out')">Salin</button>
-          </div>
-          <div class="io-result empty" id="rot13-out">Hasil akan muncul di sini...</div>
-        </div>
-      </div>
-
-      <div class="action-row">
-        <button class="btn btn-primary" onclick="rot13Auto()">Proses</button>
-        <div class="sep"></div>
-        <button class="btn btn-ghost" onclick="swapIO('rot13-in','rot13-out');rot13Auto()">Balik IO</button>
-        <button class="btn btn-ghost" onclick="clearAll('rot13-in','rot13-out','rot13-count')">Bersihkan</button>
-      </div>
-    </div>
-
-    <!-- VIGENERE -->
-    <div class="pane" id="pane-vigenere">
-      <div class="pane-header">
-        <div class="pane-title">Vigenère Cipher</div>
-        <div class="pane-desc">Metode enkripsi polialfabetik yang menggunakan kata kunci untuk menggeser setiap huruf. Sangat aman di eranya.</div>
-        <div class="formula">E(x) = (x + k) mod 26 &nbsp;|&nbsp; D(x) = (x − k + 26) mod 26</div>
-      </div>
-
-      <div class="controls-row">
-        <div class="ctrl-group">
-          <span class="ctrl-label">Kata Kunci (Key)</span>
-          <input type="text" id="vigenere-key" value="AESTHETIC" placeholder="Ketik kunci..." oninput="vigenereAuto()">
-        </div>
-        <div class="ctrl-group">
-          <span class="ctrl-label">Mode</span>
-          <select id="vigenere-mode" onchange="vigenereAuto()">
-            <option value="enc">Enkripsi</option>
-            <option value="dec">Dekripsi</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="io-grid">
-        <div class="io-box">
-          <div class="io-header">
-            <span class="io-title in-label" id="vigenere-in-label">INPUT</span>
-            <span class="io-count" id="vigenere-count">0 karakter</span>
-          </div>
-          <textarea id="vigenere-in" placeholder="Ketik teks di sini..." oninput="vigenereAuto()"></textarea>
-        </div>
-        <div class="io-box">
-          <div class="io-header">
-            <span class="io-title out-label" id="vigenere-out-label">OUTPUT</span>
-            <button class="btn btn-ghost btn-icon" onclick="copyResult('vigenere-out')">Salin</button>
-          </div>
-          <div class="io-result empty" id="vigenere-out">Hasil akan muncul di sini...</div>
-        </div>
-      </div>
-
-      <div class="action-row">
-        <button class="btn btn-primary" onclick="vigenereAuto()">Proses</button>
-        <div class="sep"></div>
-        <button class="btn btn-ghost" onclick="swapIO('vigenere-in','vigenere-out');vigenereAuto()">Balik IO</button>
-        <button class="btn btn-ghost" onclick="clearAll('vigenere-in','vigenere-out','vigenere-count')">Bersihkan</button>
-      </div>
-    </div>
-
-    <!-- MONO -->
-    <div class="pane" id="pane-mono">
-      <div class="pane-header">
-        <div class="pane-title">Monoalfabetik</div>
-        <div class="pane-desc">Setiap huruf dipetakan ke huruf lain secara acak dan tetap. Jauh lebih kompleks daripada sekadar digeser.</div>
-        <div class="formula">26! kemungkinan kunci ≈ 4 × 10²⁶</div>
-      </div>
-
-      <div class="keymap-wrap">
-        <div class="keymap-title">
-          <span>Peta Kunci Aktif</span>
-          <button class="btn btn-ghost btn-icon" onclick="shuffleKey()">Acak Kunci Baru</button>
-        </div>
-        <div class="keymap-grid" id="km-grid"></div>
-      </div>
-
-      <div class="controls-row">
-        <div class="ctrl-group">
-          <span class="ctrl-label">Mode</span>
-          <select id="mono-mode" onchange="monoAuto()">
-            <option value="enc">Enkripsi</option>
-            <option value="dec">Dekripsi</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="io-grid">
-        <div class="io-box">
-          <div class="io-header">
-            <span class="io-title in-label">INPUT</span>
-            <span class="io-count" id="mono-count">0 karakter</span>
-          </div>
-          <textarea id="mono-in" placeholder="Ketik teks di sini..." oninput="monoAuto()"></textarea>
-        </div>
-        <div class="io-box">
-          <div class="io-header">
-            <span class="io-title out-label">OUTPUT</span>
-            <button class="btn btn-ghost btn-icon" onclick="copyResult('mono-out')">Salin</button>
-          </div>
-          <div class="io-result empty" id="mono-out">Hasil akan muncul di sini...</div>
-        </div>
-      </div>
-
-      <div class="action-row">
-        <button class="btn btn-primary" onclick="monoAuto()">Proses</button>
-        <div class="sep"></div>
-        <button class="btn btn-ghost" onclick="swapIO('mono-in','mono-out');monoAuto()">Balik IO</button>
-        <button class="btn btn-ghost" onclick="clearAll('mono-in','mono-out','mono-count')">Bersihkan</button>
-      </div>
-    </div>
-
-    <!-- ATBASH -->
-    <div class="pane" id="pane-atbash">
-      <div class="pane-header">
-        <div class="pane-title">Atbash</div>
-        <div class="pane-desc">Alfabet dibalik: A menjadi Z, B menjadi Y. Tidak memerlukan kunci.</div>
-        <div class="formula">E(x) = D(x) = 25 − x</div>
-      </div>
-
-      <div class="rot-visual">
-        <div class="rot-row"><div class="rr-label">PLAIN</div><div class="rr-chars">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</div></div>
-        <div class="rot-row" style="background:var(--bg-section)"><div class="rr-label" style="color:var(--accent-green)">↕ ATBASH</div><div class="rr-chars" style="color:var(--accent-green)">Z Y X W V U T S R Q P O N M L K J I H G F E D C B A</div></div>
-      </div>
-
-      <div class="controls-row">
-        <div class="ctrl-group">
-          <span class="ctrl-label">Mode</span>
-          <select id="atbash-mode" onchange="atbashAuto()">
-            <option value="enc">Enkripsi</option>
-            <option value="dec">Dekripsi</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="io-grid">
-        <div class="io-box">
-          <div class="io-header">
-            <span class="io-title in-label" id="atbash-in-label">INPUT</span>
-            <span class="io-count" id="atbash-count">0 karakter</span>
-          </div>
-          <textarea id="atbash-in" placeholder="Ketik teks di sini..." oninput="atbashAuto()"></textarea>
-        </div>
-        <div class="io-box">
-          <div class="io-header">
-            <span class="io-title out-label" id="atbash-out-label">OUTPUT</span>
-            <button class="btn btn-ghost btn-icon" onclick="copyResult('atbash-out')">Salin</button>
-          </div>
-          <div class="io-result empty" id="atbash-out">Hasil akan muncul di sini...</div>
-        </div>
-      </div>
-
-      <div class="action-row">
-        <button class="btn btn-primary" onclick="atbashAuto()">Proses</button>
-        <div class="sep"></div>
-        <button class="btn btn-ghost" onclick="swapIO('atbash-in','atbash-out');atbashAuto()">Balik IO</button>
-        <button class="btn btn-ghost" onclick="clearAll('atbash-in','atbash-out','atbash-count')">Bersihkan</button>
-      </div>
-    </div>
-
-    <!-- UNIFIED IMAGE WATERMARK (VISIBLE & INVISIBLE) -->
-    <div class="pane" id="pane-watermark">
-      <div class="pane-header">
-        <div class="pane-title" id="wm-dynamic-title">Image Watermark</div>
-        <div class="pane-desc" id="wm-dynamic-desc">Pilih mode watermark di bawah ini: <strong>Visible Watermark</strong> untuk menempelkan teks miring terlihat pada foto, atau <strong>Invisible Watermark</strong> untuk menyisipkan dan mengekstrak pesan rahasia di dalam piksel foto.</div>
-        <div class="formula" id="wm-dynamic-formula">Mode Aktif: Visible Watermark &nbsp;|&nbsp; 2511095 - Bilal Shabirin</div>
-      </div>
-
-      <!-- Pilihan Mode Utama: Visible vs Invisible -->
-      <div class="wm-switcher-bar">
-        <span style="font-size:13px;font-weight:800;color:var(--text-muted);padding-left:6px;">PILIH MODE WATERMARK:</span>
-        <div class="mode-pills">
-          <button class="mode-pill active" id="mode-btn-visible" onclick="switchWatermarkMode('visible')">👁️ Visible Watermark</button>
-          <button class="mode-pill" id="mode-btn-invisible" onclick="switchWatermarkMode('invisible')">🕵️ Invisible Watermark</button>
-        </div>
-      </div>
-
-      <!-- BAGIAN 1: VISIBLE WATERMARK -->
-      <div id="wm-section-visible" style="display:flex;flex-direction:column;gap:1.5rem;">
-        <div class="controls-row">
-          <div class="ctrl-group" style="flex:1;min-width:220px;">
-            <span class="ctrl-label">Teks Watermark Miring</span>
-            <input type="text" id="vwm-text" value="2511095 - Bilal Shabirin" placeholder="Masukkan teks watermark...">
-          </div>
-          <div class="ctrl-group">
-            <span class="ctrl-label">Pola Tata Letak</span>
-            <select id="vwm-pattern">
-              <option value="tile">Pola Berulang (Diagonal Grid)</option>
-              <option value="center">Tengah Tunggal (Diagonal Besar)</option>
-            </select>
-          </div>
-          <div class="ctrl-group">
-            <span class="ctrl-label">Transparansi (<span id="vwm-op-val">35%</span>)</span>
-            <input type="range" id="vwm-opacity" min="10" max="90" value="35" oninput="document.getElementById('vwm-op-val').textContent=this.value+'%'">
-          </div>
-        </div>
-
-        <div class="io-grid">
-          <div class="io-box">
-            <div class="io-header">
-              <span class="io-title in-label">FOTO ASLI (UPLOAD)</span>
-              <button class="btn btn-ghost btn-icon" onclick="document.getElementById('vwm-file').click()">Pilih Foto</button>
+        <button class="method-btn active" onclick="setMethod('caesar', this)">
+          <div class="icon">🔀</div>
+          <div>
+            <div>Caesar Cipher</div>
+            <div style="font-size: 12px; font-weight: 400; margin-top: 2px">
+              Geser N posisi
             </div>
-            <div class="upload-zone" onclick="document.getElementById('vwm-file').click()">
-              <input type="file" id="vwm-file" class="file-input-hidden" accept="image/*" onchange="handleVwmUpload(event)">
-              <div class="upload-placeholder" id="vwm-placeholder">
-                <div class="upload-icon-circle">📤</div>
-                <strong>Klik untuk unggah foto</strong>
-                <span style="font-size:13px">Mendukung format JPG, PNG, WebP</span>
-              </div>
-              <img id="vwm-source-img" class="preview-img" alt="Preview Asli">
+          </div>
+        </button>
+
+        <button class="method-btn" onclick="setMethod('rot13', this)">
+          <div class="icon">🔄</div>
+          <div>
+            <div>ROT13</div>
+            <div style="font-size: 12px; font-weight: 400; margin-top: 2px">
+              Geser 13 posisi
+            </div>
+          </div>
+        </button>
+
+        <button class="method-btn" onclick="setMethod('vigenere', this)">
+          <div class="icon">✨</div>
+          <div>
+            <div>Vigenère Cipher</div>
+            <div style="font-size: 12px; font-weight: 400; margin-top: 2px">
+              Geser dengan kunci
+            </div>
+          </div>
+        </button>
+
+        <button class="method-btn" onclick="setMethod('mono', this)">
+          <div class="icon">🗝️</div>
+          <div>
+            <div>Monoalfabetik</div>
+            <div style="font-size: 12px; font-weight: 400; margin-top: 2px">
+              Substitusi acak
+            </div>
+          </div>
+        </button>
+
+        <button class="method-btn" onclick="setMethod('atbash', this)">
+          <div class="icon">🪞</div>
+          <div>
+            <div>Atbash</div>
+            <div style="font-size: 12px; font-weight: 400; margin-top: 2px">
+              Alfabet dibalik
+            </div>
+          </div>
+        </button>
+
+        <hr />
+        <div class="aside-label">Keamanan Gambar</div>
+
+        <button class="method-btn" onclick="setMethod('watermark', this)">
+          <div class="icon">🖼️</div>
+          <div>
+            <div>Image Watermark</div>
+            <div style="font-size: 12px; font-weight: 400; margin-top: 2px">
+              Visible &amp; Invisible
+            </div>
+          </div>
+        </button>
+
+        <hr />
+
+        <div class="info-side">
+          <strong>Biodata</strong>
+          <div class="info-row"><span>Nama</span><span>Bilal</span></div>
+          <div class="info-row">
+            <span>NIM</span
+            ><span style="font-family: var(--mono)">2511095</span>
+          </div>
+          <div class="info-row">
+            <span>Kelas</span
+            ><span style="font-family: var(--mono)">IFB5J</span>
+          </div>
+          <div class="info-row">
+            <span>Jurusan</span><span>Informatika</span>
+          </div>
+          <div class="info-row" style="flex-direction: column; gap: 4px">
+            <span>Kampus</span>
+            <span style="text-align: left">Universitas Mulia Balikpapan</span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="content">
+        <!-- CAESAR -->
+        <div class="pane active" id="pane-caesar">
+          <div class="pane-header">
+            <div class="pane-title">Caesar Cipher</div>
+            <div class="pane-desc">
+              Setiap huruf digeser sebanyak N posisi dalam alfabet. Metode
+              enkripsi paling awal yang tercatat dalam sejarah, digunakan Julius
+              Caesar sekitar 58 SM.
+            </div>
+            <div class="formula">
+              E(x) = (x + n) mod 26 &nbsp;|&nbsp; D(x) = (x − n + 26) mod 26
             </div>
           </div>
 
-          <div class="io-box">
-            <div class="io-header">
-              <span class="io-title out-label">HASIL WATERMARK</span>
-              <span class="io-count" id="vwm-res-info">Belum diproses</span>
-            </div>
-            <div class="upload-zone" style="cursor:default">
-              <div class="upload-placeholder" id="vwm-out-placeholder">
-                <div class="upload-icon-circle">🖼️</div>
-                <span>Hasil foto dengan watermark akan tampil di sini</span>
-              </div>
-              <canvas id="vwm-canvas" class="preview-canvas"></canvas>
-            </div>
-          </div>
-        </div>
-
-        <div class="action-row">
-          <button class="btn btn-primary" onclick="processVisibleWatermark()">Proses Watermark</button>
-          <button class="btn btn-secondary" id="vwm-download-btn" onclick="downloadVisibleWatermark()" disabled>Unduh Hasil</button>
-          <div class="sep"></div>
-          <button class="btn btn-ghost" onclick="resetVisibleWatermark()">Bersihkan</button>
-        </div>
-      </div>
-
-      <!-- BAGIAN 2: INVISIBLE WATERMARK (LSB STEGANOGRAPHY) -->
-      <div id="wm-section-invisible" style="display:none;flex-direction:column;gap:1.5rem;">
-        <div class="mode-pills">
-          <button class="mode-pill sub-pill active" id="pill-embed" onclick="switchIwmTab('embed')">🔒 Sisipkan Pesan (Embed)</button>
-          <button class="mode-pill sub-pill" id="pill-extract" onclick="switchIwmTab('extract')">🔍 Ekstrak Pesan (Extract)</button>
-        </div>
-
-        <!-- SUB-VIEW: EMBED -->
-        <div id="iwm-view-embed" style="display:flex;flex-direction:column;gap:1.5rem;">
           <div class="controls-row">
-            <div class="ctrl-group" style="flex:1;min-width:260px;">
-              <span class="ctrl-label">Teks Rahasia yang Akan Disisipkan</span>
-              <input type="text" id="iwm-secret-input" value="2511095 - Bilal Shabirin" placeholder="Ketik pesan rahasia di sini...">
+            <div class="ctrl-group">
+              <span class="ctrl-label">Key Shift</span>
+              <input
+                type="number"
+                id="caesar-n"
+                value="3"
+                min="1"
+                max="25"
+                oninput="caesarAuto()"
+              />
+            </div>
+            <div class="ctrl-group">
+              <span class="ctrl-label">Mode</span>
+              <select id="caesar-mode" onchange="caesarAuto()">
+                <option value="enc">Enkripsi (Plaintext → Ciphertext)</option>
+                <option value="dec">Dekripsi (Ciphertext → Plaintext)</option>
+              </select>
             </div>
           </div>
 
           <div class="io-grid">
             <div class="io-box">
               <div class="io-header">
-                <span class="io-title in-label">FOTO COVER (UPLOAD)</span>
-                <button class="btn btn-ghost btn-icon" onclick="document.getElementById('iwm-embed-file').click()">Pilih Foto</button>
+                <span class="io-title in-label">INPUT</span>
+                <span class="io-count" id="caesar-count">0 karakter</span>
               </div>
-              <div class="upload-zone" onclick="document.getElementById('iwm-embed-file').click()">
-                <input type="file" id="iwm-embed-file" class="file-input-hidden" accept="image/*" onchange="handleIwmEmbedUpload(event)">
-                <div class="upload-placeholder" id="iwm-embed-placeholder">
-                  <div class="upload-icon-circle">📤</div>
-                  <strong>Klik untuk unggah foto cover</strong>
-                  <span style="font-size:13px">Output akan disimpan sebagai PNG lossless</span>
-                </div>
-                <img id="iwm-embed-img" class="preview-img" alt="Cover Image">
-              </div>
+              <textarea
+                id="caesar-in"
+                placeholder="Ketik teks di sini..."
+                oninput="caesarAuto()"
+              ></textarea>
             </div>
-
             <div class="io-box">
               <div class="io-header">
-                <span class="io-title out-label">FOTO STEGO (TERISI PESAN)</span>
-                <span class="io-count" id="iwm-embed-status">Menunggu proses</span>
+                <span class="io-title out-label">OUTPUT</span>
+                <button
+                  class="btn btn-ghost btn-icon"
+                  onclick="copyResult('caesar-out')"
+                >
+                  Salin
+                </button>
               </div>
-              <div class="upload-zone" style="cursor:default">
-                <div class="upload-placeholder" id="iwm-out-placeholder">
-                  <div class="upload-icon-circle">🛡️</div>
-                  <span>Gambar hasil penyisipan akan muncul di sini</span>
-                </div>
-                <canvas id="iwm-canvas" class="preview-canvas"></canvas>
+              <div class="io-result empty" id="caesar-out">
+                Hasil akan muncul di sini...
               </div>
             </div>
           </div>
 
           <div class="action-row">
-            <button class="btn btn-primary" onclick="processInvisibleEmbed()">Sisipkan Watermark</button>
-            <button class="btn btn-secondary" id="iwm-download-btn" onclick="downloadInvisibleWatermark()" disabled>Unduh Foto Stego (.PNG)</button>
+            <button class="btn btn-primary" onclick="caesarAuto()">
+              Proses
+            </button>
             <div class="sep"></div>
-            <button class="btn btn-ghost" onclick="resetInvisibleEmbed()">Bersihkan</button>
+            <button
+              class="btn btn-ghost"
+              onclick="
+                swapIO('caesar-in', 'caesar-out');
+                caesarAuto();
+              "
+            >
+              Balik IO
+            </button>
+            <button
+              class="btn btn-ghost"
+              onclick="clearAll('caesar-in', 'caesar-out', 'caesar-count')"
+            >
+              Bersihkan
+            </button>
           </div>
         </div>
 
-        <!-- SUB-VIEW: EXTRACT -->
-        <div id="iwm-view-extract" style="display:none;flex-direction:column;gap:1.5rem;">
+        <!-- ROT13 -->
+        <div class="pane" id="pane-rot13">
+          <div class="pane-header">
+            <div class="pane-title">ROT13</div>
+            <div class="pane-desc">
+              Varian Caesar dengan shift tetap 13. Karena 13 × 2 = 26, enkripsi
+              dan dekripsi menggunakan operasi yang sama.
+            </div>
+            <div class="formula">ROT13(ROT13(x)) = x</div>
+          </div>
+
+          <div class="rot-visual">
+            <div class="rot-row">
+              <div class="rr-label">A–M</div>
+              <div class="rr-chars">A B C D E F G H I J K L M</div>
+            </div>
+            <div class="rot-row" style="background: var(--bg-section)">
+              <div class="rr-label" style="color: var(--accent-green)">
+                ↕ ROT13
+              </div>
+              <div class="rr-chars" style="color: var(--accent-green)">
+                N O P Q R S T U V W X Y Z
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="ctrl-group">
+              <span class="ctrl-label">Mode</span>
+              <select id="rot13-mode" onchange="rot13Auto()">
+                <option value="enc">Enkripsi</option>
+                <option value="dec">Dekripsi</option>
+              </select>
+            </div>
+          </div>
+
           <div class="io-grid">
             <div class="io-box">
               <div class="io-header">
-                <span class="io-title in-label">UNGGAH FOTO BER-WATERMARK</span>
-                <button class="btn btn-ghost btn-icon" onclick="document.getElementById('iwm-extract-file').click()">Pilih Foto PNG</button>
+                <span class="io-title in-label" id="rot13-in-label">INPUT</span>
+                <span class="io-count" id="rot13-count">0 karakter</span>
               </div>
-              <div class="upload-zone" onclick="document.getElementById('iwm-extract-file').click()">
-                <input type="file" id="iwm-extract-file" class="file-input-hidden" accept="image/png,image/*" onchange="handleIwmExtractUpload(event)">
-                <div class="upload-placeholder" id="iwm-extract-placeholder">
-                  <div class="upload-icon-circle">🔎</div>
-                  <strong>Unggah file PNG hasil proses</strong>
-                  <span style="font-size:13px">Hindari file yang dikompresi ulang (WhatsApp/JPG)</span>
-                </div>
-                <img id="iwm-extract-img" class="preview-img" alt="Stego Image">
-              </div>
+              <textarea
+                id="rot13-in"
+                placeholder="Ketik teks di sini..."
+                oninput="rot13Auto()"
+              ></textarea>
             </div>
-
             <div class="io-box">
               <div class="io-header">
-                <span class="io-title out-label">PESAN TERSEMBUNYI</span>
-                <button class="btn btn-ghost btn-icon" onclick="copyResult('iwm-extracted-out')">Salin</button>
+                <span class="io-title out-label" id="rot13-out-label"
+                  >OUTPUT</span
+                >
+                <button
+                  class="btn btn-ghost btn-icon"
+                  onclick="copyResult('rot13-out')"
+                >
+                  Salin
+                </button>
               </div>
-              <div class="io-result empty" id="iwm-extracted-out">Teks yang diekstrak dari piksel foto akan muncul di sini...</div>
+              <div class="io-result empty" id="rot13-out">
+                Hasil akan muncul di sini...
+              </div>
             </div>
           </div>
 
           <div class="action-row">
-            <button class="btn btn-primary" onclick="processInvisibleExtract()">Ekstrak Pesan</button>
+            <button class="btn btn-primary" onclick="rot13Auto()">
+              Proses
+            </button>
             <div class="sep"></div>
-            <button class="btn btn-ghost" onclick="resetInvisibleExtract()">Bersihkan</button>
+            <button
+              class="btn btn-ghost"
+              onclick="
+                swapIO('rot13-in', 'rot13-out');
+                rot13Auto();
+              "
+            >
+              Balik IO
+            </button>
+            <button
+              class="btn btn-ghost"
+              onclick="clearAll('rot13-in', 'rot13-out', 'rot13-count')"
+            >
+              Bersihkan
+            </button>
+          </div>
+        </div>
+
+        <!-- VIGENERE -->
+        <div class="pane" id="pane-vigenere">
+          <div class="pane-header">
+            <div class="pane-title">Vigenère Cipher</div>
+            <div class="pane-desc">
+              Metode enkripsi polialfabetik yang menggunakan kata kunci untuk
+              menggeser setiap huruf. Sangat aman di eranya.
+            </div>
+            <div class="formula">
+              E(x) = (x + k) mod 26 &nbsp;|&nbsp; D(x) = (x − k + 26) mod 26
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="ctrl-group">
+              <span class="ctrl-label">Kata Kunci (Key)</span>
+              <input
+                type="text"
+                id="vigenere-key"
+                value="AESTHETIC"
+                placeholder="Ketik kunci..."
+                oninput="vigenereAuto()"
+              />
+            </div>
+            <div class="ctrl-group">
+              <span class="ctrl-label">Mode</span>
+              <select id="vigenere-mode" onchange="vigenereAuto()">
+                <option value="enc">Enkripsi</option>
+                <option value="dec">Dekripsi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="io-grid">
+            <div class="io-box">
+              <div class="io-header">
+                <span class="io-title in-label" id="vigenere-in-label"
+                  >INPUT</span
+                >
+                <span class="io-count" id="vigenere-count">0 karakter</span>
+              </div>
+              <textarea
+                id="vigenere-in"
+                placeholder="Ketik teks di sini..."
+                oninput="vigenereAuto()"
+              ></textarea>
+            </div>
+            <div class="io-box">
+              <div class="io-header">
+                <span class="io-title out-label" id="vigenere-out-label"
+                  >OUTPUT</span
+                >
+                <button
+                  class="btn btn-ghost btn-icon"
+                  onclick="copyResult('vigenere-out')"
+                >
+                  Salin
+                </button>
+              </div>
+              <div class="io-result empty" id="vigenere-out">
+                Hasil akan muncul di sini...
+              </div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="btn btn-primary" onclick="vigenereAuto()">
+              Proses
+            </button>
+            <div class="sep"></div>
+            <button
+              class="btn btn-ghost"
+              onclick="
+                swapIO('vigenere-in', 'vigenere-out');
+                vigenereAuto();
+              "
+            >
+              Balik IO
+            </button>
+            <button
+              class="btn btn-ghost"
+              onclick="
+                clearAll('vigenere-in', 'vigenere-out', 'vigenere-count')
+              "
+            >
+              Bersihkan
+            </button>
+          </div>
+        </div>
+
+        <!-- MONO -->
+        <div class="pane" id="pane-mono">
+          <div class="pane-header">
+            <div class="pane-title">Monoalfabetik</div>
+            <div class="pane-desc">
+              Setiap huruf dipetakan ke huruf lain secara acak dan tetap. Jauh
+              lebih kompleks daripada sekadar digeser.
+            </div>
+            <div class="formula">26! kemungkinan kunci ≈ 4 × 10²⁶</div>
+          </div>
+
+          <div class="keymap-wrap">
+            <div class="keymap-title">
+              <span>Peta Kunci Aktif</span>
+              <button class="btn btn-ghost btn-icon" onclick="shuffleKey()">
+                Acak Kunci Baru
+              </button>
+            </div>
+            <div class="keymap-grid" id="km-grid"></div>
+          </div>
+
+          <div class="controls-row">
+            <div class="ctrl-group">
+              <span class="ctrl-label">Mode</span>
+              <select id="mono-mode" onchange="monoAuto()">
+                <option value="enc">Enkripsi</option>
+                <option value="dec">Dekripsi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="io-grid">
+            <div class="io-box">
+              <div class="io-header">
+                <span class="io-title in-label">INPUT</span>
+                <span class="io-count" id="mono-count">0 karakter</span>
+              </div>
+              <textarea
+                id="mono-in"
+                placeholder="Ketik teks di sini..."
+                oninput="monoAuto()"
+              ></textarea>
+            </div>
+            <div class="io-box">
+              <div class="io-header">
+                <span class="io-title out-label">OUTPUT</span>
+                <button
+                  class="btn btn-ghost btn-icon"
+                  onclick="copyResult('mono-out')"
+                >
+                  Salin
+                </button>
+              </div>
+              <div class="io-result empty" id="mono-out">
+                Hasil akan muncul di sini...
+              </div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="btn btn-primary" onclick="monoAuto()">Proses</button>
+            <div class="sep"></div>
+            <button
+              class="btn btn-ghost"
+              onclick="
+                swapIO('mono-in', 'mono-out');
+                monoAuto();
+              "
+            >
+              Balik IO
+            </button>
+            <button
+              class="btn btn-ghost"
+              onclick="clearAll('mono-in', 'mono-out', 'mono-count')"
+            >
+              Bersihkan
+            </button>
+          </div>
+        </div>
+
+        <!-- ATBASH -->
+        <div class="pane" id="pane-atbash">
+          <div class="pane-header">
+            <div class="pane-title">Atbash</div>
+            <div class="pane-desc">
+              Alfabet dibalik: A menjadi Z, B menjadi Y. Tidak memerlukan kunci.
+            </div>
+            <div class="formula">E(x) = D(x) = 25 − x</div>
+          </div>
+
+          <div class="rot-visual">
+            <div class="rot-row">
+              <div class="rr-label">PLAIN</div>
+              <div class="rr-chars">
+                A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+              </div>
+            </div>
+            <div class="rot-row" style="background: var(--bg-section)">
+              <div class="rr-label" style="color: var(--accent-green)">
+                ↕ ATBASH
+              </div>
+              <div class="rr-chars" style="color: var(--accent-green)">
+                Z Y X W V U T S R Q P O N M L K J I H G F E D C B A
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="ctrl-group">
+              <span class="ctrl-label">Mode</span>
+              <select id="atbash-mode" onchange="atbashAuto()">
+                <option value="enc">Enkripsi</option>
+                <option value="dec">Dekripsi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="io-grid">
+            <div class="io-box">
+              <div class="io-header">
+                <span class="io-title in-label" id="atbash-in-label"
+                  >INPUT</span
+                >
+                <span class="io-count" id="atbash-count">0 karakter</span>
+              </div>
+              <textarea
+                id="atbash-in"
+                placeholder="Ketik teks di sini..."
+                oninput="atbashAuto()"
+              ></textarea>
+            </div>
+            <div class="io-box">
+              <div class="io-header">
+                <span class="io-title out-label" id="atbash-out-label"
+                  >OUTPUT</span
+                >
+                <button
+                  class="btn btn-ghost btn-icon"
+                  onclick="copyResult('atbash-out')"
+                >
+                  Salin
+                </button>
+              </div>
+              <div class="io-result empty" id="atbash-out">
+                Hasil akan muncul di sini...
+              </div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="btn btn-primary" onclick="atbashAuto()">
+              Proses
+            </button>
+            <div class="sep"></div>
+            <button
+              class="btn btn-ghost"
+              onclick="
+                swapIO('atbash-in', 'atbash-out');
+                atbashAuto();
+              "
+            >
+              Balik IO
+            </button>
+            <button
+              class="btn btn-ghost"
+              onclick="clearAll('atbash-in', 'atbash-out', 'atbash-count')"
+            >
+              Bersihkan
+            </button>
+          </div>
+        </div>
+
+        <!-- UNIFIED IMAGE WATERMARK (VISIBLE & INVISIBLE) -->
+        <div class="pane" id="pane-watermark">
+          <div class="pane-header">
+            <div class="pane-title" id="wm-dynamic-title">Image Watermark</div>
+            <div class="pane-desc" id="wm-dynamic-desc">
+              Pilih mode watermark di bawah ini:
+              <strong>Visible Watermark</strong> untuk menempelkan teks miring
+              terlihat pada foto, atau
+              <strong>Invisible Watermark</strong> untuk mengenkripsi &amp;
+              menyisipkan pesan rahasia di dalam piksel foto.
+            </div>
+            <div class="formula" id="wm-dynamic-formula">
+              Mode Aktif: Visible Watermark &nbsp;|&nbsp; 2511095 - Bilal
+              Shabirin
+            </div>
+          </div>
+
+          <!-- Pilihan Mode Utama: Visible vs Invisible -->
+          <div class="wm-switcher-bar">
+            <span
+              style="
+                font-size: 13px;
+                font-weight: 800;
+                color: var(--text-muted);
+                padding-left: 6px;
+              "
+              >PILIH MODE WATERMARK:</span
+            >
+            <div class="mode-pills">
+              <button
+                class="mode-pill active"
+                id="mode-btn-visible"
+                onclick="switchWatermarkMode('visible')"
+              >
+                👁️ Visible Watermark
+              </button>
+              <button
+                class="mode-pill"
+                id="mode-btn-invisible"
+                onclick="switchWatermarkMode('invisible')"
+              >
+                🕵️ Invisible Watermark
+              </button>
+            </div>
+          </div>
+
+          <!-- BAGIAN 1: VISIBLE WATERMARK -->
+          <div
+            id="wm-section-visible"
+            style="display: flex; flex-direction: column; gap: 1.5rem"
+          >
+            <div class="controls-row">
+              <div class="ctrl-group" style="flex: 1; min-width: 220px">
+                <span class="ctrl-label">Teks Watermark Miring</span>
+                <input
+                  type="text"
+                  id="vwm-text"
+                  value="2511095 - Bilal Shabirin"
+                  placeholder="Masukkan teks watermark..."
+                />
+              </div>
+              <div class="ctrl-group">
+                <span class="ctrl-label">Pola Tata Letak</span>
+                <select id="vwm-pattern">
+                  <option value="tile">Pola Berulang (Diagonal Grid)</option>
+                  <option value="center">
+                    Tengah Tunggal (Diagonal Besar)
+                  </option>
+                </select>
+              </div>
+              <div class="ctrl-group">
+                <span class="ctrl-label"
+                  >Transparansi (<span id="vwm-op-val">35%</span>)</span
+                >
+                <input
+                  type="range"
+                  id="vwm-opacity"
+                  min="10"
+                  max="90"
+                  value="35"
+                  oninput="
+                    document.getElementById('vwm-op-val').textContent =
+                      this.value + '%'
+                  "
+                />
+              </div>
+            </div>
+
+            <div class="io-grid">
+              <div class="io-box">
+                <div class="io-header">
+                  <span class="io-title in-label">FOTO ASLI (UPLOAD)</span>
+                  <button
+                    class="btn btn-ghost btn-icon"
+                    onclick="document.getElementById('vwm-file').click()"
+                  >
+                    Pilih Foto
+                  </button>
+                </div>
+                <div
+                  class="upload-zone"
+                  onclick="document.getElementById('vwm-file').click()"
+                >
+                  <input
+                    type="file"
+                    id="vwm-file"
+                    class="file-input-hidden"
+                    accept="image/*"
+                    onchange="handleVwmUpload(event)"
+                  />
+                  <div class="upload-placeholder" id="vwm-placeholder">
+                    <div class="upload-icon-circle">📤</div>
+                    <strong>Klik untuk unggah foto</strong>
+                    <span style="font-size: 13px"
+                      >Mendukung format JPG, PNG, WebP</span
+                    >
+                  </div>
+                  <img
+                    id="vwm-source-img"
+                    class="preview-img"
+                    alt="Preview Asli"
+                  />
+                </div>
+              </div>
+
+              <div class="io-box">
+                <div class="io-header">
+                  <span class="io-title out-label">HASIL WATERMARK</span>
+                  <span class="io-count" id="vwm-res-info">Belum diproses</span>
+                </div>
+                <div class="upload-zone" style="cursor: default">
+                  <div class="upload-placeholder" id="vwm-out-placeholder">
+                    <div class="upload-icon-circle">🖼️</div>
+                    <span>Hasil foto dengan watermark akan tampil di sini</span>
+                  </div>
+                  <canvas id="vwm-canvas" class="preview-canvas"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button
+                class="btn btn-primary"
+                onclick="processVisibleWatermark()"
+              >
+                Proses Watermark
+              </button>
+              <button
+                class="btn btn-secondary"
+                id="vwm-download-btn"
+                onclick="downloadVisibleWatermark()"
+                disabled
+              >
+                Unduh Hasil
+              </button>
+              <div class="sep"></div>
+              <button class="btn btn-ghost" onclick="resetVisibleWatermark()">
+                Bersihkan
+              </button>
+            </div>
+          </div>
+
+          <!-- BAGIAN 2: INVISIBLE WATERMARK (LSB STEGANOGRAPHY + KLASIK CIPHER) -->
+          <div
+            id="wm-section-invisible"
+            style="display: none; flex-direction: column; gap: 1.5rem"
+          >
+            <div class="mode-pills">
+              <button
+                class="mode-pill sub-pill active"
+                id="pill-embed"
+                onclick="switchIwmTab('embed')"
+              >
+                🔒 Enkripsi &amp; Sisipkan
+              </button>
+              <button
+                class="mode-pill sub-pill"
+                id="pill-extract"
+                onclick="switchIwmTab('extract')"
+              >
+                🔍 Ekstrak &amp; Dekripsi
+              </button>
+            </div>
+
+            <!-- SUB-VIEW: EMBED -->
+            <div
+              id="iwm-view-embed"
+              style="display: flex; flex-direction: column; gap: 1.5rem"
+            >
+              <div class="controls-row">
+                <div class="ctrl-group" style="flex: 1; min-width: 240px">
+                  <span class="ctrl-label">Pesan Rahasia (Plaintext)</span>
+                  <input
+                    type="text"
+                    id="iwm-secret-input"
+                    value="2511095 - Bilal Shabirin"
+                    placeholder="Ketik pesan rahasia..."
+                    oninput="updateEmbedCipherPreview()"
+                  />
+                </div>
+                <div class="ctrl-group">
+                  <span class="ctrl-label">Metode Enkripsi</span>
+                  <select
+                    id="iwm-embed-cipher"
+                    onchange="
+                      toggleCipherKeyInputs('embed');
+                      updateEmbedCipherPreview();
+                    "
+                  >
+                    <option value="caesar">Caesar Cipher</option>
+                    <option value="rot13">ROT13</option>
+                    <option value="atbash">Atbash</option>
+                    <option value="vigenere">Vigenère Cipher</option>
+                    <option value="none">Tanpa Enkripsi (Polos)</option>
+                  </select>
+                </div>
+                <div class="ctrl-group" id="iwm-embed-caesar-wrap">
+                  <span class="ctrl-label">Shift (1–25)</span>
+                  <input
+                    type="number"
+                    id="iwm-embed-shift"
+                    value="3"
+                    min="1"
+                    max="25"
+                    oninput="updateEmbedCipherPreview()"
+                  />
+                </div>
+                <div
+                  class="ctrl-group"
+                  id="iwm-embed-vigenere-wrap"
+                  style="display: none"
+                >
+                  <span class="ctrl-label">Kunci Vigenère</span>
+                  <input
+                    type="text"
+                    id="iwm-embed-key"
+                    value="AESTHETIC"
+                    placeholder="Kunci..."
+                    oninput="updateEmbedCipherPreview()"
+                  />
+                </div>
+              </div>
+
+              <div class="cipher-preview-strip">
+                <span>Preview Ciphertext yang akan disisipkan:</span>
+                <code id="iwm-embed-cipher-preview">-</code>
+              </div>
+
+              <div class="io-grid">
+                <div class="io-box">
+                  <div class="io-header">
+                    <span class="io-title in-label">FOTO COVER (UPLOAD)</span>
+                    <button
+                      class="btn btn-ghost btn-icon"
+                      onclick="
+                        document.getElementById('iwm-embed-file').click()
+                      "
+                    >
+                      Pilih Foto
+                    </button>
+                  </div>
+                  <div
+                    class="upload-zone"
+                    onclick="document.getElementById('iwm-embed-file').click()"
+                  >
+                    <input
+                      type="file"
+                      id="iwm-embed-file"
+                      class="file-input-hidden"
+                      accept="image/*"
+                      onchange="handleIwmEmbedUpload(event)"
+                    />
+                    <div class="upload-placeholder" id="iwm-embed-placeholder">
+                      <div class="upload-icon-circle">📤</div>
+                      <strong>Klik untuk unggah foto cover</strong>
+                      <span style="font-size: 13px"
+                        >Output akan disimpan sebagai PNG lossless</span
+                      >
+                    </div>
+                    <img
+                      id="iwm-embed-img"
+                      class="preview-img"
+                      alt="Cover Image"
+                    />
+                  </div>
+                </div>
+
+                <div class="io-box">
+                  <div class="io-header">
+                    <span class="io-title out-label"
+                      >FOTO STEGO (TERISI CIPHER)</span
+                    >
+                    <span class="io-count" id="iwm-embed-status"
+                      >Menunggu proses</span
+                    >
+                  </div>
+                  <div class="upload-zone" style="cursor: default">
+                    <div class="upload-placeholder" id="iwm-out-placeholder">
+                      <div class="upload-icon-circle">🛡️</div>
+                      <span>Gambar hasil penyisipan akan muncul di sini</span>
+                    </div>
+                    <canvas id="iwm-canvas" class="preview-canvas"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <div class="action-row">
+                <button
+                  class="btn btn-primary"
+                  onclick="processInvisibleEmbed()"
+                >
+                  Enkripsi &amp; Sisipkan
+                </button>
+                <button
+                  class="btn btn-secondary"
+                  id="iwm-download-btn"
+                  onclick="downloadInvisibleWatermark()"
+                  disabled
+                >
+                  Unduh Foto Stego (.PNG)
+                </button>
+                <div class="sep"></div>
+                <button class="btn btn-ghost" onclick="resetInvisibleEmbed()">
+                  Bersihkan
+                </button>
+              </div>
+            </div>
+
+            <!-- SUB-VIEW: EXTRACT -->
+            <div
+              id="iwm-view-extract"
+              style="display: none; flex-direction: column; gap: 1.5rem"
+            >
+              <div class="controls-row">
+                <div class="ctrl-group">
+                  <span class="ctrl-label">Metode Dekripsi</span>
+                  <select
+                    id="iwm-extract-cipher"
+                    onchange="toggleCipherKeyInputs('extract')"
+                  >
+                    <option value="caesar">Caesar Cipher</option>
+                    <option value="rot13">ROT13</option>
+                    <option value="atbash">Atbash</option>
+                    <option value="vigenere">Vigenère Cipher</option>
+                    <option value="none">Tanpa Dekripsi (Polos)</option>
+                  </select>
+                </div>
+                <div class="ctrl-group" id="iwm-extract-caesar-wrap">
+                  <span class="ctrl-label">Shift (1–25)</span>
+                  <input
+                    type="number"
+                    id="iwm-extract-shift"
+                    value="3"
+                    min="1"
+                    max="25"
+                  />
+                </div>
+                <div
+                  class="ctrl-group"
+                  id="iwm-extract-vigenere-wrap"
+                  style="display: none"
+                >
+                  <span class="ctrl-label">Kunci Vigenère</span>
+                  <input
+                    type="text"
+                    id="iwm-extract-key"
+                    value="AESTHETIC"
+                    placeholder="Kunci..."
+                  />
+                </div>
+              </div>
+
+              <div class="io-grid">
+                <div class="io-box">
+                  <div class="io-header">
+                    <span class="io-title in-label"
+                      >UNGGAH FOTO BER-WATERMARK</span
+                    >
+                    <button
+                      class="btn btn-ghost btn-icon"
+                      onclick="
+                        document.getElementById('iwm-extract-file').click()
+                      "
+                    >
+                      Pilih Foto PNG
+                    </button>
+                  </div>
+                  <div
+                    class="upload-zone"
+                    onclick="
+                      document.getElementById('iwm-extract-file').click()
+                    "
+                  >
+                    <input
+                      type="file"
+                      id="iwm-extract-file"
+                      class="file-input-hidden"
+                      accept="image/png,image/*"
+                      onchange="handleIwmExtractUpload(event)"
+                    />
+                    <div
+                      class="upload-placeholder"
+                      id="iwm-extract-placeholder"
+                    >
+                      <div class="upload-icon-circle">🔎</div>
+                      <strong>Unggah file PNG hasil proses</strong>
+                      <span style="font-size: 13px"
+                        >Hindari file yang dikompresi ulang (WhatsApp/JPG)</span
+                      >
+                    </div>
+                    <img
+                      id="iwm-extract-img"
+                      class="preview-img"
+                      alt="Stego Image"
+                    />
+                  </div>
+                </div>
+
+                <div class="io-box">
+                  <div class="io-header">
+                    <span class="io-title out-label">HASIL DEKRIPSI</span>
+                    <button
+                      class="btn btn-ghost btn-icon"
+                      onclick="copyResult('iwm-extracted-out')"
+                    >
+                      Salin
+                    </button>
+                  </div>
+                  <div class="io-result empty" id="iwm-extracted-out">
+                    Ciphertext mentah &amp; plaintext hasil dekripsi akan muncul
+                    di sini...
+                  </div>
+                </div>
+              </div>
+
+              <div class="action-row">
+                <button
+                  class="btn btn-primary"
+                  onclick="processInvisibleExtract()"
+                >
+                  Ekstrak &amp; Dekripsi
+                </button>
+                <div class="sep"></div>
+                <button class="btn btn-ghost" onclick="resetInvisibleExtract()">
+                  Bersihkan
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
+    </main>
 
-    </div>
+    <div class="toast" id="toast">✨ Berhasil!</div>
 
-  </div>
-</main>
+    <script>
+      const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      let monoKey = [];
 
-<div class="toast" id="toast">✨ Berhasil!</div>
-
-<script>
-const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-let monoKey = [];
-
-// ── Tab navigation ──────────────────────────────────────
-function setMethod(m, btnEl) {
-  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
-  document.getElementById('pane-' + m).classList.add('active');
-  document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
-  if (btnEl) btnEl.classList.add('active');
-}
-
-// ── Caesar Cipher ────────────────────────────────────────
-function caesarShift(str, n, dir) {
-  n = ((n % 26) + 26) % 26;
-  if (dir === 'dec') n = (26 - n) % 26;
-  return str.replace(/[a-zA-Z]/g, c => {
-    const base = c <= 'Z' ? 65 : 97;
-    return String.fromCharCode((c.charCodeAt(0) - base + n) % 26 + base);
-  });
-}
-function caesarAuto() {
-  const txt = document.getElementById('caesar-in').value;
-  const n   = parseInt(document.getElementById('caesar-n').value) || 3;
-  const dir = document.getElementById('caesar-mode').value;
-  document.getElementById('caesar-count').textContent = txt.length + ' karakter';
-  const el = document.getElementById('caesar-out');
-  if (!txt) { el.textContent = 'Hasil akan muncul di sini...'; el.className = 'io-result empty'; return; }
-  el.textContent = caesarShift(txt, n, dir);
-  el.className = 'io-result';
-}
-
-// ── ROT13 ────────────────────────────────────────────────
-function rot13(str) {
-  return str.replace(/[a-zA-Z]/g, c => {
-    const base = c <= 'Z' ? 65 : 97;
-    return String.fromCharCode((c.charCodeAt(0) - base + 13) % 26 + base);
-  });
-}
-function rot13Auto() {
-  const txt = document.getElementById('rot13-in').value;
-  document.getElementById('rot13-count').textContent = txt.length + ' karakter';
-  const el = document.getElementById('rot13-out');
-  if (!txt) { el.textContent = 'Hasil akan muncul di sini...'; el.className = 'io-result empty'; return; }
-  el.textContent = rot13(txt);
-  el.className = 'io-result';
-}
-
-// ── Vigenère Cipher ───────────────────────────────
-function vigenere(str, key, dir) {
-  if (!key) return str;
-  let keyIndex = 0;
-  const cleanKey = key.toUpperCase().replace(/[^A-Z]/g, '');
-  if (!cleanKey) return str;
-
-  return str.replace(/[a-zA-Z]/g, c => {
-    const isUpper = c <= 'Z';
-    const base = isUpper ? 65 : 97;
-    const charCode = c.charCodeAt(0) - base;
-    const keyShift = cleanKey.charCodeAt(keyIndex % cleanKey.length) - 65;
-    keyIndex++;
-
-    let resultShift;
-    if (dir === 'enc') {
-      resultShift = (charCode + keyShift) % 26;
-    } else {
-      resultShift = (charCode - keyShift + 26) % 26;
-    }
-    return String.fromCharCode(resultShift + base);
-  });
-}
-function vigenereAuto() {
-  const mode = document.getElementById('vigenere-mode').value;
-  const txt = document.getElementById('vigenere-in').value;
-  const key = document.getElementById('vigenere-key').value;
-  document.getElementById('vigenere-count').textContent = txt.length + ' karakter';
-  
-  const el = document.getElementById('vigenere-out');
-  if (!txt) { el.textContent = 'Hasil akan muncul di sini...'; el.className = 'io-result empty'; return; }
-  
-  el.textContent = vigenere(txt, key, mode);
-  el.className = 'io-result';
-}
-
-// ── Monoalfabetik ────────────────────────────────────────
-function shuffleKey() {
-  let a = ALPHA.split('');
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  monoKey = a;
-  renderKeymap();
-  monoAuto();
-}
-function renderKeymap() {
-  const g = document.getElementById('km-grid');
-  g.innerHTML = '';
-  for (let i = 0; i < 26; i++) {
-    const cell = document.createElement('div');
-    cell.className = 'km-cell';
-    cell.innerHTML = `<div class="km-plain">${ALPHA[i]}</div><div class="km-cipher">${monoKey[i]}</div>`;
-    g.appendChild(cell);
-  }
-}
-function monoAuto() {
-  const txt = document.getElementById('mono-in').value;
-  const dir = document.getElementById('mono-mode').value;
-  document.getElementById('mono-count').textContent = txt.length + ' karakter';
-  const el = document.getElementById('mono-out');
-  if (!txt) { el.textContent = 'Hasil akan muncul di sini...'; el.className = 'io-result empty'; return; }
-  const result = txt.replace(/[a-zA-Z]/g, c => {
-    const upper = c.toUpperCase();
-    if (dir === 'enc') {
-      const idx = ALPHA.indexOf(upper);
-      const r = monoKey[idx];
-      return c === upper ? r : r.toLowerCase();
-    } else {
-      const idx = monoKey.indexOf(upper);
-      if (idx < 0) return c;
-      return c === upper ? ALPHA[idx] : ALPHA[idx].toLowerCase();
-    }
-  });
-  el.textContent = result;
-  el.className = 'io-result';
-}
-
-// ── Atbash ───────────────────────────────────────────────
-function atbash(str) {
-  return str.replace(/[a-zA-Z]/g, c => {
-    const base = c <= 'Z' ? 65 : 97;
-    return String.fromCharCode(base + (25 - (c.charCodeAt(0) - base)));
-  });
-}
-function atbashAuto() {
-  const txt = document.getElementById('atbash-in').value;
-  document.getElementById('atbash-count').textContent = txt.length + ' karakter';
-  const el = document.getElementById('atbash-out');
-  if (!txt) { el.textContent = 'Hasil akan muncul di sini...'; el.className = 'io-result empty'; return; }
-  el.textContent = atbash(txt);
-  el.className = 'io-result';
-}
-
-// ── SWITCHER MODE WATERMARK (VISIBLE vs INVISIBLE) ───────
-function switchWatermarkMode(mode) {
-  const isVisible = mode === 'visible';
-  document.getElementById('mode-btn-visible').classList.toggle('active', isVisible);
-  document.getElementById('mode-btn-invisible').classList.toggle('active', !isVisible);
-
-  document.getElementById('wm-section-visible').style.display = isVisible ? 'flex' : 'none';
-  document.getElementById('wm-section-invisible').style.display = isVisible ? 'none' : 'flex';
-
-  const titleEl = document.getElementById('wm-dynamic-title');
-  const descEl = document.getElementById('wm-dynamic-desc');
-  const formulaEl = document.getElementById('wm-dynamic-formula');
-
-  if (isVisible) {
-    titleEl.textContent = 'Image Watermark — Visible';
-    descEl.innerHTML = 'Menambahkan tanda air visual berupa teks miring (diagonal) secara berulang atau terpusat pada foto untuk melindungi hak cipta kepemilikan gambar.';
-    formulaEl.innerHTML = 'Mode Aktif: Visible Watermark &nbsp;|&nbsp; 2511095 - Bilal Shabirin';
-  } else {
-    titleEl.textContent = 'Image Watermark — Invisible';
-    descEl.innerHTML = 'Menyisipkan pesan rahasia ke dalam bit paling tidak signifikan (Least Significant Bit) piksel gambar sehingga tidak terlihat secara kasatmata dan dapat diekstrak kembali.';
-    formulaEl.innerHTML = 'Mode Aktif: Invisible Watermark (LSB) &nbsp;|&nbsp; Pixel\' = (Pixel &amp; 0xFE) | bit';
-  }
-}
-
-// ── VISIBLE WATERMARK ────────────────────────────────────
-let vwmLoadedImage = null;
-
-function handleVwmUpload(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(ev) {
-    const img = new Image();
-    img.onload = function() {
-      vwmLoadedImage = img;
-      const preview = document.getElementById('vwm-source-img');
-      preview.src = ev.target.result;
-      preview.classList.add('has-img');
-      document.getElementById('vwm-placeholder').style.display = 'none';
-      showToast('📷 Foto berhasil dimuat!');
-    };
-    img.src = ev.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-
-function processVisibleWatermark() {
-  if (!vwmLoadedImage) {
-    showToast('⚠️ Silakan unggah foto terlebih dahulu!');
-    return;
-  }
-  const text = document.getElementById('vwm-text').value.trim() || '2511095 - Bilal Shabirin';
-  const pattern = document.getElementById('vwm-pattern').value;
-  const opacity = (parseInt(document.getElementById('vwm-opacity').value) || 35) / 100;
-
-  const canvas = document.getElementById('vwm-canvas');
-  const ctx = canvas.getContext('2d');
-  canvas.width = vwmLoadedImage.naturalWidth;
-  canvas.height = vwmLoadedImage.naturalHeight;
-
-  ctx.drawImage(vwmLoadedImage, 0, 0);
-
-  const baseSize = Math.max(20, Math.round(canvas.width / 26));
-  ctx.font = `italic 800 ${baseSize}px 'Nunito', sans-serif`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-
-  const angle = -28 * (Math.PI / 180);
-
-  if (pattern === 'center') {
-    const bigSize = Math.max(28, Math.round(canvas.width / 15));
-    ctx.font = `italic 800 ${bigSize}px 'Nunito', sans-serif`;
-    ctx.save();
-    ctx.translate(canvas.width / 2, canvas.height / 2);
-    ctx.rotate(angle);
-    ctx.fillStyle = `rgba(0, 0, 0, ${opacity * 0.65})`;
-    ctx.fillText(text, 2, 2);
-    ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
-    ctx.fillText(text, 0, 0);
-    ctx.restore();
-  } else {
-    const textMetrics = ctx.measureText(text);
-    const stepX = textMetrics.width + baseSize * 2.5;
-    const stepY = baseSize * 4.2;
-    const diag = Math.hypot(canvas.width, canvas.height);
-
-    ctx.save();
-    ctx.translate(canvas.width / 2, canvas.height / 2);
-    ctx.rotate(angle);
-
-    for (let y = -diag; y <= diag; y += stepY) {
-      const offsetX = (Math.round(y / stepY) % 2 === 0) ? 0 : stepX / 2;
-      for (let x = -diag; x <= diag; x += stepX) {
-        ctx.fillStyle = `rgba(0, 0, 0, ${opacity * 0.6})`;
-        ctx.fillText(text, x + offsetX + 2, y + 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
-        ctx.fillText(text, x + offsetX, y);
+      // ── Tab navigation ──────────────────────────────────────
+      function setMethod(m, btnEl) {
+        document
+          .querySelectorAll(".pane")
+          .forEach((p) => p.classList.remove("active"));
+        document.getElementById("pane-" + m).classList.add("active");
+        document
+          .querySelectorAll(".method-btn")
+          .forEach((b) => b.classList.remove("active"));
+        if (btnEl) btnEl.classList.add("active");
       }
-    }
-    ctx.restore();
-  }
 
-  canvas.classList.add('has-img');
-  document.getElementById('vwm-out-placeholder').style.display = 'none';
-  document.getElementById('vwm-res-info').textContent = `${canvas.width} × ${canvas.height} px`;
-  document.getElementById('vwm-download-btn').disabled = false;
-  showToast('✨ Visible watermark berhasil diterapkan!');
-}
+      // ── Caesar Cipher ────────────────────────────────────────
+      function caesarShift(str, n, dir) {
+        n = ((n % 26) + 26) % 26;
+        if (dir === "dec") n = (26 - n) % 26;
+        return str.replace(/[a-zA-Z]/g, (c) => {
+          const base = c <= "Z" ? 65 : 97;
+          return String.fromCharCode(
+            ((c.charCodeAt(0) - base + n) % 26) + base,
+          );
+        });
+      }
+      function caesarAuto() {
+        const txt = document.getElementById("caesar-in").value;
+        const n = parseInt(document.getElementById("caesar-n").value) || 3;
+        const dir = document.getElementById("caesar-mode").value;
+        document.getElementById("caesar-count").textContent =
+          txt.length + " karakter";
+        const el = document.getElementById("caesar-out");
+        if (!txt) {
+          el.textContent = "Hasil akan muncul di sini...";
+          el.className = "io-result empty";
+          return;
+        }
+        el.textContent = caesarShift(txt, n, dir);
+        el.className = "io-result";
+      }
 
-function downloadVisibleWatermark() {
-  const canvas = document.getElementById('vwm-canvas');
-  if (!canvas.classList.contains('has-img')) return;
-  const link = document.createElement('a');
-  link.download = 'CipherLab_Visible_Watermark.png';
-  link.href = canvas.toDataURL('image/png');
-  link.click();
-  showToast('⬇️ Foto ber-watermark diunduh!');
-}
+      // ── ROT13 ────────────────────────────────────────────────
+      function rot13(str) {
+        return str.replace(/[a-zA-Z]/g, (c) => {
+          const base = c <= "Z" ? 65 : 97;
+          return String.fromCharCode(
+            ((c.charCodeAt(0) - base + 13) % 26) + base,
+          );
+        });
+      }
+      function rot13Auto() {
+        const txt = document.getElementById("rot13-in").value;
+        document.getElementById("rot13-count").textContent =
+          txt.length + " karakter";
+        const el = document.getElementById("rot13-out");
+        if (!txt) {
+          el.textContent = "Hasil akan muncul di sini...";
+          el.className = "io-result empty";
+          return;
+        }
+        el.textContent = rot13(txt);
+        el.className = "io-result";
+      }
 
-function resetVisibleWatermark() {
-  vwmLoadedImage = null;
-  document.getElementById('vwm-file').value = '';
-  const img = document.getElementById('vwm-source-img');
-  img.src = '';
-  img.classList.remove('has-img');
-  document.getElementById('vwm-placeholder').style.display = 'flex';
+      // ── Vigenère Cipher ───────────────────────────────
+      function vigenere(str, key, dir) {
+        if (!key) return str;
+        let keyIndex = 0;
+        const cleanKey = key.toUpperCase().replace(/[^A-Z]/g, "");
+        if (!cleanKey) return str;
 
-  const canvas = document.getElementById('vwm-canvas');
-  canvas.classList.remove('has-img');
-  document.getElementById('vwm-out-placeholder').style.display = 'flex';
-  document.getElementById('vwm-res-info').textContent = 'Belum diproses';
-  document.getElementById('vwm-download-btn').disabled = true;
-}
+        return str.replace(/[a-zA-Z]/g, (c) => {
+          const isUpper = c <= "Z";
+          const base = isUpper ? 65 : 97;
+          const charCode = c.charCodeAt(0) - base;
+          const keyShift = cleanKey.charCodeAt(keyIndex % cleanKey.length) - 65;
+          keyIndex++;
 
-// ── INVISIBLE WATERMARK (ROBUST BLOCK-BASED QIM) ─────────
-let iwmEmbedImage = null;
-let iwmExtractImage = null;
-const STEGO_MAGIC = 'CLAB';
+          let resultShift;
+          if (dir === "enc") {
+            resultShift = (charCode + keyShift) % 26;
+          } else {
+            resultShift = (charCode - keyShift + 26) % 26;
+          }
+          return String.fromCharCode(resultShift + base);
+        });
+      }
+      function vigenereAuto() {
+        const mode = document.getElementById("vigenere-mode").value;
+        const txt = document.getElementById("vigenere-in").value;
+        const key = document.getElementById("vigenere-key").value;
+        document.getElementById("vigenere-count").textContent =
+          txt.length + " karakter";
 
-function switchIwmTab(tab) {
-  const isEmbed = tab === 'embed';
-  document.getElementById('pill-embed').classList.toggle('active', isEmbed);
-  document.getElementById('pill-extract').classList.toggle('active', !isEmbed);
-  document.getElementById('iwm-view-embed').style.display = isEmbed ? 'flex' : 'none';
-  document.getElementById('iwm-view-extract').style.display = isEmbed ? 'none' : 'flex';
-}
+        const el = document.getElementById("vigenere-out");
+        if (!txt) {
+          el.textContent = "Hasil akan muncul di sini...";
+          el.className = "io-result empty";
+          return;
+        }
 
-function handleIwmEmbedUpload(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(ev) {
-    const img = new Image();
-    img.onload = function() {
-      iwmEmbedImage = img;
-      const preview = document.getElementById('iwm-embed-img');
-      preview.src = ev.target.result;
-      preview.classList.add('has-img');
-      document.getElementById('iwm-embed-placeholder').style.display = 'none';
-      showToast('📷 Foto cover siap disisipi pesan!');
-    };
-    img.src = ev.target.result;
-  };
-  reader.readAsDataURL(file);
-}
+        el.textContent = vigenere(txt, key, mode);
+        el.className = "io-result";
+      }
 
-function textToRobustBits(text) {
-  const encoder = new TextEncoder();
-  const payloadBytes = encoder.encode(STEGO_MAGIC + text);
-  const len = payloadBytes.length;
-
-  const rawBits = [];
-  for (let i = 15; i >= 0; i--) {
-    rawBits.push((len >>> i) & 1);
-  }
-  for (let b of payloadBytes) {
-    for (let i = 7; i >= 0; i--) {
-      rawBits.push((b >>> i) & 1);
-    }
-  }
-
-  const robustBits = [];
-  for (let bit of rawBits) {
-    robustBits.push(bit, bit, bit);
-  }
-  return { robustBits, byteLength: payloadBytes.length };
-}
-
-function getMajorityBit(b1, b2, b3) {
-  return (b1 + b2 + b3) >= 2 ? 1 : 0;
-}
-
-function processInvisibleEmbed() {
-  if (!iwmEmbedImage) {
-    showToast('⚠️ Unggah foto cover terlebih dahulu!');
-    return;
-  }
-  const secretText = document.getElementById('iwm-secret-input').value;
-  if (!secretText) {
-    showToast('⚠️ Isi teks rahasia yang ingin disisipkan!');
-    return;
-  }
-
-  const canvas = document.getElementById('iwm-canvas');
-  const ctx = canvas.getContext('2d');
-  const w = Math.floor(iwmEmbedImage.naturalWidth / 8) * 8;
-  const h = Math.floor(iwmEmbedImage.naturalHeight / 8) * 8;
-  canvas.width = w;
-  canvas.height = h;
-  ctx.drawImage(iwmEmbedImage, 0, 0, w, h);
-
-  const imgData = ctx.getImageData(0, 0, w, h);
-  const data = imgData.data;
-
-  const { robustBits, byteLength } = textToRobustBits(secretText);
-  const blocksX = w / 8;
-  const blocksY = h / 8;
-  const totalBlocks = blocksX * blocksY;
-
-  if (robustBits.length > totalBlocks) {
-    showToast('❌ Ukuran gambar terlalu kecil untuk menampung teks ini!');
-    return;
-  }
-
-  const Q = 24;
-  let bitIdx = 0;
-
-  for (let by = 0; by < blocksY && bitIdx < robustBits.length; by++) {
-    for (let bx = 0; bx < blocksX && bitIdx < robustBits.length; bx++) {
-      const targetBit = robustBits[bitIdx];
-
-      let sumB = 0;
-      for (let py = 0; py < 8; py++) {
-        for (let px = 0; px < 8; px++) {
-          const idx = ((by * 8 + py) * w + (bx * 8 + px)) * 4;
-          sumB += data[idx + 2];
+      // ── Monoalfabetik ────────────────────────────────────────
+      function shuffleKey() {
+        let a = ALPHA.split("");
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        monoKey = a;
+        renderKeymap();
+        monoAuto();
+      }
+      function renderKeymap() {
+        const g = document.getElementById("km-grid");
+        g.innerHTML = "";
+        for (let i = 0; i < 26; i++) {
+          const cell = document.createElement("div");
+          cell.className = "km-cell";
+          cell.innerHTML = `<div class="km-plain">${ALPHA[i]}</div><div class="km-cipher">${monoKey[i]}</div>`;
+          g.appendChild(cell);
         }
       }
-      const avgB = sumB / 64;
-
-      const qIndex = Math.floor(avgB / Q);
-      let targetAvg;
-      if ((qIndex % 2) === targetBit) {
-        targetAvg = qIndex * Q + (Q / 2);
-      } else {
-        targetAvg = (qIndex + 1) * Q + (Q / 2);
-        if (targetAvg > 245) targetAvg = (qIndex - 1) * Q + (Q / 2);
+      function monoAuto() {
+        const txt = document.getElementById("mono-in").value;
+        const dir = document.getElementById("mono-mode").value;
+        document.getElementById("mono-count").textContent =
+          txt.length + " karakter";
+        const el = document.getElementById("mono-out");
+        if (!txt) {
+          el.textContent = "Hasil akan muncul di sini...";
+          el.className = "io-result empty";
+          return;
+        }
+        const result = txt.replace(/[a-zA-Z]/g, (c) => {
+          const upper = c.toUpperCase();
+          if (dir === "enc") {
+            const idx = ALPHA.indexOf(upper);
+            const r = monoKey[idx];
+            return c === upper ? r : r.toLowerCase();
+          } else {
+            const idx = monoKey.indexOf(upper);
+            if (idx < 0) return c;
+            return c === upper ? ALPHA[idx] : ALPHA[idx].toLowerCase();
+          }
+        });
+        el.textContent = result;
+        el.className = "io-result";
       }
 
-      const diff = targetAvg - avgB;
+      // ── Atbash ───────────────────────────────────────────────
+      function atbash(str) {
+        return str.replace(/[a-zA-Z]/g, (c) => {
+          const base = c <= "Z" ? 65 : 97;
+          return String.fromCharCode(base + (25 - (c.charCodeAt(0) - base)));
+        });
+      }
+      function atbashAuto() {
+        const txt = document.getElementById("atbash-in").value;
+        document.getElementById("atbash-count").textContent =
+          txt.length + " karakter";
+        const el = document.getElementById("atbash-out");
+        if (!txt) {
+          el.textContent = "Hasil akan muncul di sini...";
+          el.className = "io-result empty";
+          return;
+        }
+        el.textContent = atbash(txt);
+        el.className = "io-result";
+      }
 
-      for (let py = 0; py < 8; py++) {
-        for (let px = 0; px < 8; px++) {
-          const idx = ((by * 8 + py) * w + (bx * 8 + px)) * 4;
-          data[idx + 2] = Math.min(255, Math.max(0, Math.round(data[idx + 2] + diff)));
+      // ── Shared Cipher Engine for Invisible Watermark ─────────
+      function transformWatermarkCipher(text, method, dir, opts = {}) {
+        switch (method) {
+          case "caesar":
+            return caesarShift(text, parseInt(opts.shift) || 3, dir);
+          case "rot13":
+            return rot13(text);
+          case "atbash":
+            return atbash(text);
+          case "vigenere":
+            return vigenere(text, opts.key || "", dir);
+          case "none":
+          default:
+            return text;
         }
       }
 
-      bitIdx++;
-    }
-  }
+      function toggleCipherKeyInputs(scope) {
+        const method = document.getElementById(`iwm-${scope}-cipher`).value;
+        document.getElementById(`iwm-${scope}-caesar-wrap`).style.display =
+          method === "caesar" ? "flex" : "none";
+        document.getElementById(`iwm-${scope}-vigenere-wrap`).style.display =
+          method === "vigenere" ? "flex" : "none";
+      }
 
-  ctx.putImageData(imgData, 0, 0);
-  canvas.classList.add('has-img');
-  document.getElementById('iwm-out-placeholder').style.display = 'none';
-  document.getElementById('iwm-embed-status').textContent = `${byteLength - STEGO_MAGIC.length} byte tersisip`;
-  document.getElementById('iwm-download-btn').disabled = false;
-  showToast('🔒 Pesan berhasil disisipkan ke piksel foto!');
-}
+      function updateEmbedCipherPreview() {
+        const text = document.getElementById("iwm-secret-input").value;
+        const method = document.getElementById("iwm-embed-cipher").value;
+        const shift = document.getElementById("iwm-embed-shift").value;
+        const key = document.getElementById("iwm-embed-key").value;
+        const previewEl = document.getElementById("iwm-embed-cipher-preview");
+        if (!text) {
+          previewEl.textContent = "-";
+          return;
+        }
+        previewEl.textContent = transformWatermarkCipher(text, method, "enc", {
+          shift,
+          key,
+        });
+      }
 
-function downloadInvisibleWatermark() {
-  const canvas = document.getElementById('iwm-canvas');
-  if (!canvas.classList.contains('has-img')) return;
-  const link = document.createElement('a');
-  link.download = 'CipherLab_Stego_Watermark.png';
-  link.href = canvas.toDataURL('image/png');
-  link.click();
-  showToast('⬇️ Foto Stego (.PNG) berhasil diunduh!');
-}
+      // ── SWITCHER MODE WATERMARK (VISIBLE vs INVISIBLE) ───────
+      function switchWatermarkMode(mode) {
+        const isVisible = mode === "visible";
+        document
+          .getElementById("mode-btn-visible")
+          .classList.toggle("active", isVisible);
+        document
+          .getElementById("mode-btn-invisible")
+          .classList.toggle("active", !isVisible);
 
-function resetInvisibleEmbed() {
-  iwmEmbedImage = null;
-  document.getElementById('iwm-embed-file').value = '';
-  const img = document.getElementById('iwm-embed-img');
-  img.src = '';
-  img.classList.remove('has-img');
-  document.getElementById('iwm-embed-placeholder').style.display = 'flex';
+        document.getElementById("wm-section-visible").style.display = isVisible
+          ? "flex"
+          : "none";
+        document.getElementById("wm-section-invisible").style.display =
+          isVisible ? "none" : "flex";
 
-  const canvas = document.getElementById('iwm-canvas');
-  canvas.classList.remove('has-img');
-  document.getElementById('iwm-out-placeholder').style.display = 'flex';
-  document.getElementById('iwm-embed-status').textContent = 'Menunggu proses';
-  document.getElementById('iwm-download-btn').disabled = true;
-}
+        const titleEl = document.getElementById("wm-dynamic-title");
+        const descEl = document.getElementById("wm-dynamic-desc");
+        const formulaEl = document.getElementById("wm-dynamic-formula");
 
-function handleIwmExtractUpload(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(ev) {
-    const img = new Image();
-    img.onload = function() {
-      iwmExtractImage = img;
-      const preview = document.getElementById('iwm-extract-img');
-      preview.src = ev.target.result;
-      preview.classList.add('has-img');
-      document.getElementById('iwm-extract-placeholder').style.display = 'none';
-      showToast('📷 Foto siap diekstrak!');
-    };
-    img.src = ev.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-
-function processInvisibleExtract() {
-  if (!iwmExtractImage) {
-    showToast('⚠️ Unggah foto yang ingin diekstrak terlebih dahulu!');
-    return;
-  }
-
-  const tempCanvas = document.createElement('canvas');
-  const ctx = tempCanvas.getContext('2d');
-  const w = Math.floor(iwmExtractImage.naturalWidth / 8) * 8;
-  const h = Math.floor(iwmExtractImage.naturalHeight / 8) * 8;
-  tempCanvas.width = w;
-  tempCanvas.height = h;
-  ctx.drawImage(iwmExtractImage, 0, 0, w, h);
-
-  const data = ctx.getImageData(0, 0, w, h).data;
-  const outEl = document.getElementById('iwm-extracted-out');
-
-  const Q = 24;
-  const blocksX = w / 8;
-  const blocksY = h / 8;
-  const rawBlockBits = [];
-
-  for (let by = 0; by < blocksY; by++) {
-    for (let bx = 0; bx < blocksX; bx++) {
-      let sumB = 0;
-      for (let py = 0; py < 8; py++) {
-        for (let px = 0; px < 8; px++) {
-          const idx = ((by * 8 + py) * w + (bx * 8 + px)) * 4;
-          sumB += data[idx + 2];
+        if (isVisible) {
+          titleEl.textContent = "Image Watermark — Visible";
+          descEl.innerHTML =
+            "Menambahkan tanda air visual berupa teks miring (diagonal) secara berulang atau terpusat pada foto untuk melindungi hak cipta kepemilikan gambar.";
+          formulaEl.innerHTML =
+            "Mode Aktif: Visible Watermark &nbsp;|&nbsp; 2511095 - Bilal Shabirin";
+        } else {
+          titleEl.textContent = "Image Watermark — Invisible";
+          descEl.innerHTML =
+            "Mengenkripsi pesan dengan cipher klasik (Caesar, ROT13, Atbash, Vigenère) lalu menyisipkan ciphertext ke LSB piksel gambar.";
+          formulaEl.innerHTML =
+            "Mode Aktif: Invisible Watermark (Cipher + LSB) &nbsp;|&nbsp; Pixel' = (Pixel &amp; 0xFE) | bit";
+          updateEmbedCipherPreview();
         }
       }
-      const avgB = sumB / 64;
-      const qIndex = Math.floor(avgB / Q);
-      rawBlockBits.push(qIndex % 2);
-    }
-  }
 
-  const decodedBits = [];
-  for (let i = 0; i + 2 < rawBlockBits.length; i += 3) {
-    decodedBits.push(getMajorityBit(rawBlockBits[i], rawBlockBits[i + 1], rawBlockBits[i + 2]));
-  }
+      // ── VISIBLE WATERMARK ────────────────────────────────────
+      let vwmLoadedImage = null;
 
-  if (decodedBits.length < 48) {
-    outEl.textContent = 'Tidak ditemukan watermark tersembunyi yang valid pada foto ini.';
-    outEl.className = 'io-result empty';
-    showToast('⚠️ Tidak ada pesan terdeteksi');
-    return;
-  }
+      function handleVwmUpload(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            vwmLoadedImage = img;
+            const preview = document.getElementById("vwm-source-img");
+            preview.src = ev.target.result;
+            preview.classList.add("has-img");
+            document.getElementById("vwm-placeholder").style.display = "none";
+            showToast("📷 Foto berhasil dimuat!");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
 
-  let msgLen = 0;
-  for (let i = 0; i < 16; i++) {
-    msgLen = (msgLen << 1) | decodedBits[i];
-  }
+      function processVisibleWatermark() {
+        if (!vwmLoadedImage) {
+          showToast("⚠️ Silakan unggah foto terlebih dahulu!");
+          return;
+        }
+        const text =
+          document.getElementById("vwm-text").value.trim() ||
+          "2511095 - Bilal Shabirin";
+        const pattern = document.getElementById("vwm-pattern").value;
+        const opacity =
+          (parseInt(document.getElementById("vwm-opacity").value) || 35) / 100;
 
-  const maxBytes = Math.floor((decodedBits.length - 16) / 8);
-  if (msgLen <= 4 || msgLen > maxBytes) {
-    outEl.textContent = 'Tidak ditemukan watermark tersembunyi yang valid pada foto ini.';
-    outEl.className = 'io-result empty';
-    showToast('⚠️ Tidak ada pesan terdeteksi');
-    return;
-  }
+        const canvas = document.getElementById("vwm-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = vwmLoadedImage.naturalWidth;
+        canvas.height = vwmLoadedImage.naturalHeight;
 
-  const extractedBytes = new Uint8Array(msgLen);
-  for (let b = 0; b < msgLen; b++) {
-    let byteVal = 0;
-    for (let bit = 0; bit < 8; bit++) {
-      byteVal = (byteVal << 1) | decodedBits[16 + b * 8 + bit];
-    }
-    extractedBytes[b] = byteVal;
-  }
+        ctx.drawImage(vwmLoadedImage, 0, 0);
 
-  try {
-    const decoder = new TextDecoder();
-    const decodedText = decoder.decode(extractedBytes);
+        const baseSize = Math.max(20, Math.round(canvas.width / 26));
+        ctx.font = `italic 800 ${baseSize}px 'Nunito', sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
 
-    if (!decodedText.startsWith(STEGO_MAGIC)) {
-      outEl.textContent = 'Tidak ditemukan signature watermark CipherLab pada foto ini.';
-      outEl.className = 'io-result empty';
-      showToast('⚠️ Signature tidak cocok');
-      return;
-    }
+        const angle = -28 * (Math.PI / 180);
 
-    const cleanMessage = decodedText.slice(STEGO_MAGIC.length);
-    outEl.textContent = cleanMessage;
-    outEl.className = 'io-result';
-    showToast('🔓 Pesan rahasia berhasil diekstrak!');
-  } catch (err) {
-    outEl.textContent = 'Gagal mendekode data piksel.';
-    outEl.className = 'io-result empty';
-  }
-}
+        if (pattern === "center") {
+          const bigSize = Math.max(28, Math.round(canvas.width / 15));
+          ctx.font = `italic 800 ${bigSize}px 'Nunito', sans-serif`;
+          ctx.save();
+          ctx.translate(canvas.width / 2, canvas.height / 2);
+          ctx.rotate(angle);
+          ctx.fillStyle = `rgba(0, 0, 0, ${opacity * 0.65})`;
+          ctx.fillText(text, 2, 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
+          ctx.fillText(text, 0, 0);
+          ctx.restore();
+        } else {
+          const textMetrics = ctx.measureText(text);
+          const stepX = textMetrics.width + baseSize * 2.5;
+          const stepY = baseSize * 4.2;
+          const diag = Math.hypot(canvas.width, canvas.height);
 
-function resetInvisibleExtract() {
-  iwmExtractImage = null;
-  document.getElementById('iwm-extract-file').value = '';
-  const img = document.getElementById('iwm-extract-img');
-  img.src = '';
-  img.classList.remove('has-img');
-  document.getElementById('iwm-extract-placeholder').style.display = 'flex';
+          ctx.save();
+          ctx.translate(canvas.width / 2, canvas.height / 2);
+          ctx.rotate(angle);
 
-  const outEl = document.getElementById('iwm-extracted-out');
-  outEl.textContent = 'Teks yang diekstrak dari piksel foto akan muncul di sini...';
-  outEl.className = 'io-result empty';
-}
+          for (let y = -diag; y <= diag; y += stepY) {
+            const offsetX = Math.round(y / stepY) % 2 === 0 ? 0 : stepX / 2;
+            for (let x = -diag; x <= diag; x += stepX) {
+              ctx.fillStyle = `rgba(0, 0, 0, ${opacity * 0.6})`;
+              ctx.fillText(text, x + offsetX + 2, y + 2);
+              ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
+              ctx.fillText(text, x + offsetX, y);
+            }
+          }
+          ctx.restore();
+        }
 
-// ── Helpers ──────────────────────────────────────────────
-function copyResult(id) {
-  const txt = document.getElementById(id).textContent;
-  if (!txt || txt.includes('muncul di sini') || txt.includes('Tidak ditemukan')) return;
-  navigator.clipboard.writeText(txt).then(() => showToast('✨ Hasil disalin ke clipboard!'));
-}
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  if (msg) t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
-}
-function swapIO(inId, outId) {
-  const outTxt = document.getElementById(outId).textContent;
-  if (!outTxt || outTxt.includes('muncul di sini')) return;
-  document.getElementById(inId).value = outTxt;
-}
-function clearAll(inId, outId, countId) {
-  document.getElementById(inId).value = '';
-  const el = document.getElementById(outId);
-  el.textContent = 'Hasil akan muncul di sini...';
-  el.className = 'io-result empty';
-  if (countId) document.getElementById(countId).textContent = '0 karakter';
-}
+        canvas.classList.add("has-img");
+        document.getElementById("vwm-out-placeholder").style.display = "none";
+        document.getElementById("vwm-res-info").textContent =
+          `${canvas.width} × ${canvas.height} px`;
+        document.getElementById("vwm-download-btn").disabled = false;
+        showToast("✨ Visible watermark berhasil diterapkan!");
+      }
 
-// Init
-shuffleKey();
-</script>
-</body>
+      function downloadVisibleWatermark() {
+        const canvas = document.getElementById("vwm-canvas");
+        if (!canvas.classList.contains("has-img")) return;
+        const link = document.createElement("a");
+        link.download = "CipherLab_Visible_Watermark.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        showToast("⬇️ Foto ber-watermark diunduh!");
+      }
+
+      function resetVisibleWatermark() {
+        vwmLoadedImage = null;
+        document.getElementById("vwm-file").value = "";
+        const img = document.getElementById("vwm-source-img");
+        img.src = "";
+        img.classList.remove("has-img");
+        document.getElementById("vwm-placeholder").style.display = "flex";
+
+        const canvas = document.getElementById("vwm-canvas");
+        canvas.classList.remove("has-img");
+        document.getElementById("vwm-out-placeholder").style.display = "flex";
+        document.getElementById("vwm-res-info").textContent = "Belum diproses";
+        document.getElementById("vwm-download-btn").disabled = true;
+      }
+
+      // ── INVISIBLE WATERMARK (LSB STEGANOGRAPHY + CIPHER) ───────
+      let iwmEmbedImage = null;
+      let iwmExtractImage = null;
+      const STEGO_MAGIC = "CLAB::";
+
+      function switchIwmTab(tab) {
+        const isEmbed = tab === "embed";
+        document
+          .getElementById("pill-embed")
+          .classList.toggle("active", isEmbed);
+        document
+          .getElementById("pill-extract")
+          .classList.toggle("active", !isEmbed);
+        document.getElementById("iwm-view-embed").style.display = isEmbed
+          ? "flex"
+          : "none";
+        document.getElementById("iwm-view-extract").style.display = isEmbed
+          ? "none"
+          : "flex";
+      }
+
+      function handleIwmEmbedUpload(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            iwmEmbedImage = img;
+            const preview = document.getElementById("iwm-embed-img");
+            preview.src = ev.target.result;
+            preview.classList.add("has-img");
+            document.getElementById("iwm-embed-placeholder").style.display =
+              "none";
+            showToast("📷 Foto cover siap disisipi pesan!");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function processInvisibleEmbed() {
+        if (!iwmEmbedImage) {
+          showToast("⚠️ Unggah foto cover terlebih dahulu!");
+          return;
+        }
+        const secretText = document.getElementById("iwm-secret-input").value;
+        if (!secretText) {
+          showToast("⚠️ Isi pesan rahasia yang ingin disisipkan!");
+          return;
+        }
+
+        const method = document.getElementById("iwm-embed-cipher").value;
+        const shift = document.getElementById("iwm-embed-shift").value;
+        const key = document.getElementById("iwm-embed-key").value;
+
+        if (method === "vigenere" && !key.replace(/[^a-zA-Z]/g, "")) {
+          showToast("⚠️ Masukkan kunci Vigenère berupa huruf (A–Z)!");
+          return;
+        }
+
+        const cipherText = transformWatermarkCipher(secretText, method, "enc", {
+          shift,
+          key,
+        });
+        document.getElementById("iwm-embed-cipher-preview").textContent =
+          cipherText;
+
+        const canvas = document.getElementById("iwm-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = iwmEmbedImage.naturalWidth;
+        canvas.height = iwmEmbedImage.naturalHeight;
+        ctx.drawImage(iwmEmbedImage, 0, 0);
+
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const data = imgData.data;
+
+        const encoder = new TextEncoder();
+        const payloadBytes = encoder.encode(STEGO_MAGIC + cipherText);
+        const totalBits = (4 + payloadBytes.length) * 8;
+        const maxCapacityBits = (data.length / 4) * 3;
+
+        if (totalBits > maxCapacityBits) {
+          showToast("❌ Ukuran gambar terlalu kecil untuk menampung teks ini!");
+          return;
+        }
+
+        const bits = [];
+        const len = payloadBytes.length;
+        for (let i = 31; i >= 0; i--) {
+          bits.push((len >>> i) & 1);
+        }
+        for (let b of payloadBytes) {
+          for (let i = 7; i >= 0; i--) {
+            bits.push((b >>> i) & 1);
+          }
+        }
+
+        let bitIdx = 0;
+        for (let i = 0; i < data.length && bitIdx < bits.length; i++) {
+          if (i % 4 === 3) continue;
+          data[i] = (data[i] & 0xfe) | bits[bitIdx];
+          bitIdx++;
+        }
+
+        ctx.putImageData(imgData, 0, 0);
+        canvas.classList.add("has-img");
+        document.getElementById("iwm-out-placeholder").style.display = "none";
+        document.getElementById("iwm-embed-status").textContent =
+          `${method.toUpperCase()} • ${payloadBytes.length - STEGO_MAGIC.length} byte`;
+        document.getElementById("iwm-download-btn").disabled = false;
+        showToast("🔒 Pesan terenkripsi berhasil disisipkan!");
+      }
+
+      function downloadInvisibleWatermark() {
+        const canvas = document.getElementById("iwm-canvas");
+        if (!canvas.classList.contains("has-img")) return;
+        const link = document.createElement("a");
+        link.download = "CipherLab_Stego_Encrypted.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        showToast("⬇️ Foto Stego (.PNG) berhasil diunduh!");
+      }
+
+      function resetInvisibleEmbed() {
+        iwmEmbedImage = null;
+        document.getElementById("iwm-embed-file").value = "";
+        const img = document.getElementById("iwm-embed-img");
+        img.src = "";
+        img.classList.remove("has-img");
+        document.getElementById("iwm-embed-placeholder").style.display = "flex";
+
+        const canvas = document.getElementById("iwm-canvas");
+        canvas.classList.remove("has-img");
+        document.getElementById("iwm-out-placeholder").style.display = "flex";
+        document.getElementById("iwm-embed-status").textContent =
+          "Menunggu proses";
+        document.getElementById("iwm-download-btn").disabled = true;
+      }
+
+      function handleIwmExtractUpload(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            iwmExtractImage = img;
+            const preview = document.getElementById("iwm-extract-img");
+            preview.src = ev.target.result;
+            preview.classList.add("has-img");
+            document.getElementById("iwm-extract-placeholder").style.display =
+              "none";
+            showToast("📷 Foto siap diekstrak!");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function processInvisibleExtract() {
+        if (!iwmExtractImage) {
+          showToast("⚠️ Unggah foto yang ingin diekstrak terlebih dahulu!");
+          return;
+        }
+
+        const method = document.getElementById("iwm-extract-cipher").value;
+        const shift = document.getElementById("iwm-extract-shift").value;
+        const key = document.getElementById("iwm-extract-key").value;
+
+        if (method === "vigenere" && !key.replace(/[^a-zA-Z]/g, "")) {
+          showToast("⚠️ Masukkan kunci Vigenère berupa huruf (A–Z)!");
+          return;
+        }
+
+        const tempCanvas = document.createElement("canvas");
+        const ctx = tempCanvas.getContext("2d");
+        tempCanvas.width = iwmExtractImage.naturalWidth;
+        tempCanvas.height = iwmExtractImage.naturalHeight;
+        ctx.drawImage(iwmExtractImage, 0, 0);
+
+        const data = ctx.getImageData(
+          0,
+          0,
+          tempCanvas.width,
+          tempCanvas.height,
+        ).data;
+        const outEl = document.getElementById("iwm-extracted-out");
+
+        let bitCount = 0;
+        let msgLen = 0;
+        let pixelCursor = 0;
+
+        while (bitCount < 32 && pixelCursor < data.length) {
+          if (pixelCursor % 4 !== 3) {
+            msgLen = (msgLen << 1) | (data[pixelCursor] & 1);
+            bitCount++;
+          }
+          pixelCursor++;
+        }
+
+        const maxBytes = Math.floor(((data.length / 4) * 3) / 8) - 4;
+        if (msgLen <= 0 || msgLen > maxBytes) {
+          outEl.textContent =
+            "Tidak ditemukan watermark tersembunyi yang valid pada foto ini.";
+          outEl.className = "io-result empty";
+          showToast("⚠️ Tidak ada pesan terdeteksi");
+          return;
+        }
+
+        const extractedBytes = new Uint8Array(msgLen);
+        for (let b = 0; b < msgLen; b++) {
+          let byteVal = 0;
+          let bitsRead = 0;
+          while (bitsRead < 8 && pixelCursor < data.length) {
+            if (pixelCursor % 4 !== 3) {
+              byteVal = (byteVal << 1) | (data[pixelCursor] & 1);
+              bitsRead++;
+            }
+            pixelCursor++;
+          }
+          extractedBytes[b] = byteVal;
+        }
+
+        try {
+          const decoder = new TextDecoder();
+          const decodedText = decoder.decode(extractedBytes);
+
+          if (!decodedText.startsWith(STEGO_MAGIC)) {
+            outEl.textContent =
+              "Tidak ditemukan signature watermark CipherLab pada foto ini.";
+            outEl.className = "io-result empty";
+            showToast("⚠️ Signature tidak cocok");
+            return;
+          }
+
+          const extractedCipher = decodedText.slice(STEGO_MAGIC.length);
+          const decryptedPlaintext = transformWatermarkCipher(
+            extractedCipher,
+            method,
+            "dec",
+            { shift, key },
+          );
+
+          outEl.textContent =
+            `Ciphertext (dari LSB) : ${extractedCipher}\n` +
+            `Metode Dekripsi      : ${method.toUpperCase()}\n` +
+            `Plaintext Hasil       : ${decryptedPlaintext}`;
+          outEl.className = "io-result";
+          showToast("🔓 Pesan berhasil diekstrak & didekripsi!");
+        } catch (err) {
+          outEl.textContent = "Gagal mendekode data piksel.";
+          outEl.className = "io-result empty";
+        }
+      }
+
+      function resetInvisibleExtract() {
+        iwmExtractImage = null;
+        document.getElementById("iwm-extract-file").value = "";
+        const img = document.getElementById("iwm-extract-img");
+        img.src = "";
+        img.classList.remove("has-img");
+        document.getElementById("iwm-extract-placeholder").style.display =
+          "flex";
+
+        const outEl = document.getElementById("iwm-extracted-out");
+        outEl.textContent =
+          "Ciphertext mentah & plaintext hasil dekripsi akan muncul di sini...";
+        outEl.className = "io-result empty";
+      }
+
+      // ── Helpers ──────────────────────────────────────────────
+      function copyResult(id) {
+        const txt = document.getElementById(id).textContent;
+        if (
+          !txt ||
+          txt.includes("muncul di sini") ||
+          txt.includes("Tidak ditemukan")
+        )
+          return;
+        navigator.clipboard
+          .writeText(txt)
+          .then(() => showToast("✨ Hasil disalin ke clipboard!"));
+      }
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        if (msg) t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2500);
+      }
+      function swapIO(inId, outId) {
+        const outTxt = document.getElementById(outId).textContent;
+        if (!outTxt || outTxt.includes("muncul di sini")) return;
+        document.getElementById(inId).value = outTxt;
+      }
+      function clearAll(inId, outId, countId) {
+        document.getElementById(inId).value = "";
+        const el = document.getElementById(outId);
+        el.textContent = "Hasil akan muncul di sini...";
+        el.className = "io-result empty";
+        if (countId)
+          document.getElementById(countId).textContent = "0 karakter";
+      }
+
+      // Init
+      shuffleKey();
+      updateEmbedCipherPreview();
+    </script>
+  </body>
 </html>
